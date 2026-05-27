@@ -1,0 +1,11 @@
+# Audit outputs
+reports/windows_dev_env_audit_snapshot.json
+
+# Optional: keep audit report tracked if you want history.
+# Uncomment the next line if reports should stay local only.
+# reports/windows_dev_env_audit_report.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

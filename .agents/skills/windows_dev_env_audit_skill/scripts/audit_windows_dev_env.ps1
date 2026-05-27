@@ -1,0 +1,250 @@
+﻿param(
+    [string]$ProjectRoot = "D:\local-dev-env-docs",
+    [string]$DocsDir = "",
+    [string]$OutDir = "",
+    [switch]$SkipConnectivity
+)
+
+$ErrorActionPreference = "Continue"
+
+if ([string]::IsNullOrWhiteSpace($DocsDir)) {
+    $DocsDir = Join-Path $ProjectRoot "docs"
+}
+if ([string]::IsNullOrWhiteSpace($OutDir)) {
+    $OutDir = Join-Path $ProjectRoot "reports"
+}
+
+function Run-Cmd {
+    param([string]$Command)
+    try {
+        $output = powershell -NoProfile -ExecutionPolicy Bypass -Command $Command 2>&1
+        return ($output | Out-String).Trim()
+    } catch {
+        return "ERROR: $($_.Exception.Message)"
+    }
+}
+
+function Get-PathExists {
+    param([string]$Path)
+    try {
+        return (Test-Path $Path)
+    } catch {
+        return $false
+    }
+}
+
+function Add-Section {
+    param(
+        [System.Collections.Generic.List[string]]$Lines,
+        [string]$Title,
+        [object]$Value
+    )
+    $Lines.Add("### $Title")
+    $Lines.Add("")
+    $Lines.Add('```text')
+    if ($null -eq $Value -or [string]::IsNullOrWhiteSpace([string]$Value)) {
+        $Lines.Add("<empty>")
+    } else {
+        $Lines.Add([string]$Value)
+    }
+    $Lines.Add('```')
+    $Lines.Add("")
+}
+
+$timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+
+New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+
+$snapshot = [ordered]@{
+    timestamp = $timestamp
+    project_root = $ProjectRoot
+    docs_dir = $DocsDir
+    out_dir = $OutDir
+    project_root_exists = Get-PathExists $ProjectRoot
+    docs_dir_exists = Get-PathExists $DocsDir
+    expected_docs = [ordered]@{
+        python_uv = Join-Path $DocsDir "windows11_python_uv_environment_memory_clean.md"
+        git_vscode = Join-Path $DocsDir "windows11_git_vscode_environment_memory_clean.md"
+        node_npm = Join-Path $DocsDir "windows11_nodejs_npm_environment_memory_clean.md"
+        clash_network = Join-Path $DocsDir "windows11_clash_network_environment.md"
+    }
+    python_uv = [ordered]@{}
+    git_vscode = [ordered]@{}
+    node_npm = [ordered]@{}
+    clash_network = [ordered]@{}
+    connectivity = [ordered]@{}
+}
+
+foreach ($k in @($snapshot.expected_docs.Keys)) {
+    $p = $snapshot.expected_docs[$k]
+    $snapshot.expected_docs[$k] = [ordered]@{
+        path = $p
+        exists = Get-PathExists $p
+    }
+}
+
+# Python / uv
+$snapshot.python_uv.python_version = Run-Cmd 'python --version'
+$snapshot.python_uv.python_path = Run-Cmd 'where.exe python'
+$snapshot.python_uv.py312_version = Run-Cmd 'py -3.12 --version'
+$snapshot.python_uv.pip_version = Run-Cmd 'python -m pip --version'
+$snapshot.python_uv.uv_version = Run-Cmd 'uv --version'
+$snapshot.python_uv.uv_path = Run-Cmd 'where.exe uv'
+$snapshot.python_uv.uvx_path = Run-Cmd 'where.exe uvx'
+$snapshot.python_uv.uvw_path = Run-Cmd 'where.exe uvw'
+$snapshot.python_uv.uv_cache_dir = Run-Cmd 'uv cache dir'
+$snapshot.python_uv.uv_python_dir = Run-Cmd 'uv python dir'
+$snapshot.python_uv.uv_python_bin_dir = Run-Cmd 'uv python dir --bin'
+$snapshot.python_uv.uv_tool_dir = Run-Cmd 'uv tool dir'
+$snapshot.python_uv.uv_tool_bin_dir = Run-Cmd 'uv tool dir --bin'
+$snapshot.python_uv.env = [ordered]@{
+    UV_INSTALL_DIR = $env:UV_INSTALL_DIR
+    UV_CACHE_DIR = $env:UV_CACHE_DIR
+    UV_PYTHON_INSTALL_DIR = $env:UV_PYTHON_INSTALL_DIR
+    UV_PYTHON_BIN_DIR = $env:UV_PYTHON_BIN_DIR
+    UV_TOOL_DIR = $env:UV_TOOL_DIR
+    UV_TOOL_BIN_DIR = $env:UV_TOOL_BIN_DIR
+}
+
+# Git / VS Code
+$snapshot.git_vscode.git_version = Run-Cmd 'git --version'
+$snapshot.git_vscode.git_path = Run-Cmd 'where.exe git'
+$snapshot.git_vscode.git_config_global = Run-Cmd 'git config --global --list'
+$snapshot.git_vscode.git_user_name = Run-Cmd 'git config --global user.name'
+$snapshot.git_vscode.git_user_email = Run-Cmd 'git config --global user.email'
+$snapshot.git_vscode.git_default_branch = Run-Cmd 'git config --global init.defaultBranch'
+$snapshot.git_vscode.git_credential_helper = Run-Cmd 'git config --global credential.helper'
+$snapshot.git_vscode.git_core_editor = Run-Cmd 'git config --global core.editor'
+$snapshot.git_vscode.code_version = Run-Cmd 'code --version'
+$snapshot.git_vscode.code_path = Run-Cmd 'where.exe code'
+
+# Node / npm
+$snapshot.node_npm.node_version = Run-Cmd 'node -v'
+$snapshot.node_npm.node_path = Run-Cmd 'where.exe node'
+$snapshot.node_npm.npm_version = Run-Cmd 'npm -v'
+$snapshot.node_npm.npm_path = Run-Cmd 'where.exe npm'
+$snapshot.node_npm.npx_version = Run-Cmd 'npx -v'
+$snapshot.node_npm.npx_path = Run-Cmd 'where.exe npx'
+$snapshot.node_npm.npm_prefix = Run-Cmd 'npm config get prefix'
+$snapshot.node_npm.npm_cache = Run-Cmd 'npm config get cache'
+$snapshot.node_npm.npm_registry = Run-Cmd 'npm config get registry'
+$snapshot.node_npm.npm_proxy = Run-Cmd 'npm config get proxy'
+$snapshot.node_npm.npm_https_proxy = Run-Cmd 'npm config get https-proxy'
+
+# Clash / Network
+$snapshot.clash_network.install_dir = "E:\App\clash\Clash Verge"
+$snapshot.clash_network.config_dir = "C:\Users\zsk\AppData\Roaming\io.github.clash-verge-rev.clash-verge-rev"
+$snapshot.clash_network.logs_dir = "C:\Users\zsk\AppData\Roaming\io.github.clash-verge-rev.clash-verge-rev\logs"
+$snapshot.clash_network.clash_verge_exe_exists = Get-PathExists "E:\App\clash\Clash Verge\clash-verge.exe"
+$snapshot.clash_network.verge_mihomo_exe_exists = Get-PathExists "E:\App\clash\Clash Verge\verge-mihomo.exe"
+$snapshot.clash_network.verge_mihomo_alpha_exe_exists = Get-PathExists "E:\App\clash\Clash Verge\verge-mihomo-alpha.exe"
+$snapshot.clash_network.config_dir_exists = Get-PathExists $snapshot.clash_network.config_dir
+$snapshot.clash_network.logs_dir_exists = Get-PathExists $snapshot.clash_network.logs_dir
+$snapshot.clash_network.processes = Run-Cmd 'Get-Process | Where-Object { $_.ProcessName -match ''clash|verge|mihomo'' } | Select-Object ProcessName, Id, Path | Format-Table -AutoSize'
+$snapshot.clash_network.env_proxy = [ordered]@{
+    HTTP_PROXY_upper = $env:HTTP_PROXY
+    HTTPS_PROXY_upper = $env:HTTPS_PROXY
+    http_proxy_lower = $env:http_proxy
+    https_proxy_lower = $env:https_proxy
+}
+
+# Optional connectivity checks
+if ($SkipConnectivity) {
+    $snapshot.connectivity.skipped = "Connectivity checks skipped by -SkipConnectivity."
+} else {
+    $snapshot.connectivity.github_ls_remote = Run-Cmd 'git ls-remote https://github.com/git/git.git HEAD'
+    $snapshot.connectivity.npm_react_version = Run-Cmd 'npm view react version'
+    $snapshot.connectivity.uv_python_list_head = Run-Cmd 'uv python list | Select-Object -First 10'
+    $snapshot.connectivity.pip_pandas_versions = Run-Cmd 'python -m pip index versions pandas | Select-Object -First 10'
+}
+
+$jsonPath = Join-Path $OutDir "windows_dev_env_audit_snapshot.json"
+$mdPath = Join-Path $OutDir "windows_dev_env_audit_report.md"
+
+$snapshot | ConvertTo-Json -Depth 10 | Set-Content -Path $jsonPath -Encoding UTF8
+
+$md = New-Object System.Collections.Generic.List[string]
+$md.Add("# Windows 11 Local Development Environment Audit Report")
+$md.Add("")
+$md.Add("Generated at: $timestamp")
+$md.Add("")
+$md.Add("Project root: $ProjectRoot")
+$md.Add("")
+$md.Add("Docs dir: $DocsDir")
+$md.Add("")
+$md.Add("Reports dir: $OutDir")
+$md.Add("")
+
+$md.Add("## 1. Document Existence")
+$md.Add("")
+$md.Add("- Project root exists: $($snapshot.project_root_exists)")
+$md.Add("- Docs dir exists: $($snapshot.docs_dir_exists)")
+foreach ($k in @($snapshot.expected_docs.Keys)) {
+    $doc = $snapshot.expected_docs[$k]
+    $md.Add("- ${k}: $($doc.exists) - $($doc.path)")
+}
+$md.Add("")
+
+$md.Add("## 2. Python / uv")
+$md.Add("")
+foreach ($k in @($snapshot.python_uv.Keys)) {
+    if ($k -ne "env") {
+        Add-Section -Lines $md -Title $k -Value $snapshot.python_uv[$k]
+    }
+}
+$md.Add("### uv environment variables")
+$md.Add("")
+$md.Add('```text')
+foreach ($k in @($snapshot.python_uv.env.Keys)) {
+    $md.Add("$k=$($snapshot.python_uv.env[$k])")
+}
+$md.Add('```')
+$md.Add("")
+
+$md.Add("## 3. Git / VS Code")
+$md.Add("")
+foreach ($k in @($snapshot.git_vscode.Keys)) {
+    Add-Section -Lines $md -Title $k -Value $snapshot.git_vscode[$k]
+}
+
+$md.Add("## 4. Node.js / npm")
+$md.Add("")
+foreach ($k in @($snapshot.node_npm.Keys)) {
+    Add-Section -Lines $md -Title $k -Value $snapshot.node_npm[$k]
+}
+
+$md.Add("## 5. Clash / Network")
+$md.Add("")
+foreach ($k in @($snapshot.clash_network.Keys)) {
+    if ($k -ne "env_proxy") {
+        Add-Section -Lines $md -Title $k -Value $snapshot.clash_network[$k]
+    }
+}
+$md.Add("### proxy environment variables")
+$md.Add("")
+$md.Add('```text')
+foreach ($k in @($snapshot.clash_network.env_proxy.Keys)) {
+    $md.Add("$k=$($snapshot.clash_network.env_proxy[$k])")
+}
+$md.Add('```')
+$md.Add("")
+
+$md.Add("## 6. Connectivity")
+$md.Add("")
+foreach ($k in @($snapshot.connectivity.Keys)) {
+    Add-Section -Lines $md -Title $k -Value $snapshot.connectivity[$k]
+}
+
+$md.Add("## 7. Manual Review Guidance")
+$md.Add("")
+$md.Add("- Compare this report with the Markdown environment documents under `docs`.")
+$md.Add("- Update a document only when version, executable path, environment variable, npm prefix/cache, uv directory, Git global config, or Clash proxy strategy changed.")
+$md.Add("- Do not update long-term documents for dynamic Clash node, public IP, traffic usage, active connections, or temporary proxy variables.")
+$md.Add("- This script only generates reports. It does not modify system configuration.")
+$md.Add("")
+
+$md | Set-Content -Path $mdPath -Encoding UTF8
+
+Write-Host "Audit complete."
+Write-Host "Report: $mdPath"
+Write-Host "Snapshot: $jsonPath"
