@@ -1,6 +1,6 @@
 ﻿# Windows 11 Local Development Environment Audit Report
 
-Generated at: 2026-05-27 17:55:19
+Generated at: 2026-06-02 11:33:35
 
 Project root: D:\local-dev-env-docs
 
@@ -132,6 +132,7 @@ user.email=m13263474893@gmail.com
 init.defaultbranch=main
 credential.helper=manager
 safe.directory=D:/python/projects/Minimalist New Tab
+safe.directory=D:/nodejs/projects/Minimalist New Tab
 ```
 
 ### git_user_name
@@ -167,8 +168,8 @@ manager
 ### code_version
 
 ```text
-1.121.0
-f6cfa2ea2403534de03f069bdf160d06451ed282
+1.122.1
+8761a5560cfd65fdd19ce7e2bd18dab5c0a4d84e
 x64
 ```
 
@@ -191,6 +192,7 @@ v24.16.0
 
 ```text
 D:\nodejs\nodejs\node.exe
+C:\Program Files\WindowsApps\OpenAI.Codex_26.527.3686.0_x64__2p2nqsd0c76g0\app\resources\node.exe
 ```
 
 ### npm_version
@@ -304,18 +306,18 @@ True
 ```text
 ProcessName            Id Path                                    
 -----------            -- ----                                    
-clash-verge         11552 E:\App\clash\Clash Verge\clash-verge.exe
-clash-verge-service  7100                                         
-verge-mihomo        14612
+clash-verge         11720 E:\App\clash\Clash Verge\clash-verge.exe
+clash-verge-service  6880                                         
+verge-mihomo        14032
 ```
 
 ### proxy environment variables
 
 ```text
-HTTP_PROXY_upper=
-HTTPS_PROXY_upper=
-http_proxy_lower=
-https_proxy_lower=
+HTTP_PROXY_upper=http://127.0.0.1:7897
+HTTPS_PROXY_upper=http://127.0.0.1:7897
+http_proxy_lower=http://127.0.0.1:7897
+https_proxy_lower=http://127.0.0.1:7897
 ```
 
 ## 6. Connectivity
@@ -323,13 +325,13 @@ https_proxy_lower=
 ### github_ls_remote
 
 ```text
-c69baaf57ba26cf117c2b6793802877f19738b0d	HEAD
+1666c1265231b0bc5f613fbbf3f0a9896cdef76e	HEAD
 ```
 
 ### npm_react_version
 
 ```text
-19.2.6
+19.2.7
 ```
 
 ### uv_python_list_head
@@ -350,14 +352,12 @@ cpython-3.10.20-windows-x86_64-none                  <download available>
 ### pip_pandas_versions
 
 ```text
-powershell : WARNING: pip index is currently an experimental command. It may be
- removed/changed in a future release without prior warning.
-所在位置 D:\local-dev-env-docs\.agents\skills\windows_dev_env_audit_skill\scripts\a
-udit_windows_dev_env.ps1:20 字符: 19
+powershell : WARNING: pip index is currently an experimental command. It may be removed/changed in a future release wit
+hout prior warning.
+At D:\local-dev-env-docs\.agents\skills\windows_dev_env_audit_skill\scripts\audit_windows_dev_env.ps1:20 char:19
 + ...   $output = powershell -NoProfile -ExecutionPolicy Bypass -Command $C ...
 +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (WARNING: pip in... prior warning. 
-   :String) [], RemoteException
+    + CategoryInfo          : NotSpecified: (WARNING: pip in... prior warning.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
 pandas (3.0.3)

@@ -1,7 +1,7 @@
 # Windows 11 Git / VS Code 环境记忆文档
 
 > 记录日期：2026-05-27  
-> 最近核查：2026-05-27 17:26  
+> 最近核查：2026-06-02 11:33  
 > 适用对象：后续大模型、开发工具、本人排查环境问题时读取。  
 > 读取场景：涉及 Git、GitHub、Git 凭据、Git 代理、默认分支、VS Code 编辑器、Python/Node 项目的版本管理时，优先读取本文件。
 
@@ -37,7 +37,7 @@ Git 默认编辑器：VS Code
 
 VS Code 路径：D:\vscode\Microsoft VS Code\bin\code
 VS Code 命令行：可用
-VS Code 版本：1.121.0 x64
+VS Code 版本：1.122.1 x64
 ```
 
 ---
@@ -84,6 +84,7 @@ user.email=m13263474893@gmail.com
 init.defaultbranch=main
 credential.helper=manager
 safe.directory=D:/python/projects/Minimalist New Tab
+safe.directory=D:/nodejs/projects/Minimalist New Tab
 ```
 
 对应含义：
@@ -93,7 +94,7 @@ user.name / user.email：后续 git commit 默认身份。
 init.defaultbranch=main：git init 默认创建 main 分支。
 credential.helper=manager：使用 Git Credential Manager 保存 GitHub 等平台登录凭据。
 core.editor=VS Code --wait：Git 需要编辑提交信息时打开 VS Code。
-safe.directory：当前已信任 D:/python/projects/Minimalist New Tab 这个仓库路径。
+safe.directory：当前已信任 D:/python/projects/Minimalist New Tab 和 D:/nodejs/projects/Minimalist New Tab 这两个仓库路径。
 ```
 
 除非用户主动要求修改，否则不要重复配置。
@@ -143,8 +144,8 @@ code --version
 当前预期：
 
 ```text
-1.121.0
-f6cfa2ea2403534de03f069bdf160d06451ed282
+1.122.1
+8761a5560cfd65fdd19ce7e2bd18dab5c0a4d84e
 x64
 ```
 
