@@ -148,7 +148,7 @@
                      "npm_https_proxy":  "null",
                      "npm_userconfig":  "C:\\Users\\zsk\\.npmrc"
                  },
-    "clash_network":  {
+    "network_proxy":  {
                           "common_paths":  {
                                                "E:\\App\\clash\\Clash Verge\\clash-verge.exe":  true,
                                                "E:\\App\\clash\\Clash Verge\\verge-mihomo.exe":  true,

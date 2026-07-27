@@ -1,6 +1,6 @@
 ﻿# Windows 11 Local Development Environment Audit Report
 
-Generated at: 2026-06-02 11:33:35
+Generated at: 2026-07-27 09:43:15
 
 Project root: D:\local-dev-env-docs
 
@@ -15,7 +15,7 @@ Reports dir: D:\local-dev-env-docs\reports
 - python_uv: True - D:\local-dev-env-docs\docs\windows11_python_uv_environment_memory_clean.md
 - git_vscode: True - D:\local-dev-env-docs\docs\windows11_git_vscode_environment_memory_clean.md
 - node_npm: True - D:\local-dev-env-docs\docs\windows11_nodejs_npm_environment_memory_clean.md
-- clash_network: True - D:\local-dev-env-docs\docs\windows11_clash_network_environment.md
+- network_proxy: True - D:\local-dev-env-docs\docs\windows11_network_proxy_environment.md
 
 ## 2. Python / uv
 
@@ -133,6 +133,7 @@ init.defaultbranch=main
 credential.helper=manager
 safe.directory=D:/python/projects/Minimalist New Tab
 safe.directory=D:/nodejs/projects/Minimalist New Tab
+credential.http://git.tsintergy.com:8070.provider=gitlab
 ```
 
 ### git_user_name
@@ -168,8 +169,8 @@ manager
 ### code_version
 
 ```text
-1.122.1
-8761a5560cfd65fdd19ce7e2bd18dab5c0a4d84e
+1.129.0
+125df4672b8a6a34975303c6b0baa124e560a4f7
 x64
 ```
 
@@ -192,7 +193,6 @@ v24.16.0
 
 ```text
 D:\nodejs\nodejs\node.exe
-C:\Program Files\WindowsApps\OpenAI.Codex_26.527.3686.0_x64__2p2nqsd0c76g0\app\resources\node.exe
 ```
 
 ### npm_version
@@ -251,45 +251,63 @@ null
 null
 ```
 
-## 5. Clash / Network
+## 5. Network / Proxy
 
 ### install_dir
 
 ```text
-E:\App\clash\Clash Verge
+E:\App\clash\v2rayN-windows-64
 ```
 
-### config_dir
+### gui_config
 
 ```text
-C:\Users\zsk\AppData\Roaming\io.github.clash-verge-rev.clash-verge-rev
+E:\App\clash\v2rayN-windows-64\guiConfigs\guiNConfig.json
+```
+
+### core_config
+
+```text
+E:\App\clash\v2rayN-windows-64\binConfigs\config.json
 ```
 
 ### logs_dir
 
 ```text
-C:\Users\zsk\AppData\Roaming\io.github.clash-verge-rev.clash-verge-rev\logs
+E:\App\clash\v2rayN-windows-64\guiLogs
 ```
 
-### clash_verge_exe_exists
+### v2rayn_exe_exists
 
 ```text
 True
 ```
 
-### verge_mihomo_exe_exists
+### xray_exe_exists
 
 ```text
 True
 ```
 
-### verge_mihomo_alpha_exe_exists
+### mihomo_exe_exists
 
 ```text
 True
 ```
 
-### config_dir_exists
+### sing_box_exe_exists
+
+```text
+True
+```
+
+### gui_config_exists
+
+```text
+True
+```
+
+### core_config_exists
 
 ```text
 True
@@ -304,20 +322,26 @@ True
 ### processes
 
 ```text
-ProcessName            Id Path                                    
------------            -- ----                                    
-clash-verge         11720 E:\App\clash\Clash Verge\clash-verge.exe
-clash-verge-service  6880                                         
-verge-mihomo        14032
+ProcessName    Id Path
+-----------    -- ----
+v2rayN      10120     
+xray         8140
+```
+
+### system_proxy
+
+```text
+ProxyEnable : 0
+ProxyServer : 127.0.0.1:10808
 ```
 
 ### proxy environment variables
 
 ```text
-HTTP_PROXY_upper=http://127.0.0.1:7897
-HTTPS_PROXY_upper=http://127.0.0.1:7897
-http_proxy_lower=http://127.0.0.1:7897
-https_proxy_lower=http://127.0.0.1:7897
+HTTP_PROXY_upper=
+HTTPS_PROXY_upper=
+http_proxy_lower=
+https_proxy_lower=
 ```
 
 ## 6. Connectivity
@@ -325,13 +349,13 @@ https_proxy_lower=http://127.0.0.1:7897
 ### github_ls_remote
 
 ```text
-1666c1265231b0bc5f613fbbf3f0a9896cdef76e	HEAD
+9a0c4701dcd5725c4184599322b52933ff5005ca	HEAD
 ```
 
 ### npm_react_version
 
 ```text
-19.2.7
+19.2.8
 ```
 
 ### uv_python_list_head
@@ -354,23 +378,23 @@ cpython-3.10.20-windows-x86_64-none                  <download available>
 ```text
 powershell : WARNING: pip index is currently an experimental command. It may be removed/changed in a future release wit
 hout prior warning.
-At D:\local-dev-env-docs\.agents\skills\windows_dev_env_audit_skill\scripts\audit_windows_dev_env.ps1:20 char:19
+所在位置 D:\local-dev-env-docs\.agents\skills\windows_dev_env_audit_skill\scripts\audit_windows_dev_env.ps1:20 字符: 19
 + ...   $output = powershell -NoProfile -ExecutionPolicy Bypass -Command $C ...
 +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (WARNING: pip in... prior warning.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
-pandas (3.0.3)
-Available versions: 3.0.3, 3.0.2, 3.0.1, 3.0.0, 2.3.3, 2.3.2, 2.3.1, 2.3.0, 2.2.3, 2.2.2, 2.2.1, 2.2.0, 2.1.4, 2.1.3, 2.1.2, 2.1.1, 2.1.0, 2.0.3, 2.0.2, 2.0.1, 2.0.0, 1.5.3, 1.5.2, 1.5.1, 1.5.0, 1.4.4, 1.4.3, 1.4.2, 1.4.1, 1.4.0, 1.3.5, 1.3.4, 1.3.3, 1.3.2, 1.3.1, 1.3.0, 1.2.5, 1.2.4, 1.2.3, 1.2.2, 1.2.1, 1.2.0, 1.1.5, 1.1.4, 1.1.3, 1.1.2, 1.1.1, 1.1.0, 1.0.5, 1.0.4, 1.0.3, 1.0.2, 1.0.1, 1.0.0, 0.25.3, 0.25.2, 0.25.1, 0.25.0, 0.24.2, 0.24.1, 0.24.0, 0.23.4, 0.23.3, 0.23.2, 0.23.1, 0.23.0, 0.22.0, 0.21.1, 0.21.0, 0.20.3, 0.20.2, 0.20.1, 0.20.0, 0.19.2, 0.19.1, 0.19.0, 0.18.1, 0.18.0, 0.17.1, 0.17.0, 0.16.2, 0.16.1, 0.16.0, 0.15.2, 0.15.1, 0.15.0, 0.14.1, 0.14.0, 0.13.1, 0.13.0, 0.12.0, 0.11.0, 0.10.1, 0.10.0, 0.9.1, 0.9.0, 0.8.1, 0.8.0, 0.7.3, 0.7.2, 0.7.1, 0.7.0, 0.6.1, 0.6.0, 0.5.0, 0.4.3, 0.4.2, 0.4.1, 0.4.0, 0.3.0, 0.2, 0.1
+pandas (3.0.5)
+Available versions: 3.0.5, 3.0.3, 3.0.2, 3.0.1, 3.0.0, 2.3.3, 2.3.2, 2.3.1, 2.3.0, 2.2.3, 2.2.2, 2.2.1, 2.2.0, 2.1.4, 2.1.3, 2.1.2, 2.1.1, 2.1.0, 2.0.3, 2.0.2, 2.0.1, 2.0.0, 1.5.3, 1.5.2, 1.5.1, 1.5.0, 1.4.4, 1.4.3, 1.4.2, 1.4.1, 1.4.0, 1.3.5, 1.3.4, 1.3.3, 1.3.2, 1.3.1, 1.3.0, 1.2.5, 1.2.4, 1.2.3, 1.2.2, 1.2.1, 1.2.0, 1.1.5, 1.1.4, 1.1.3, 1.1.2, 1.1.1, 1.1.0, 1.0.5, 1.0.4, 1.0.3, 1.0.2, 1.0.1, 1.0.0, 0.25.3, 0.25.2, 0.25.1, 0.25.0, 0.24.2, 0.24.1, 0.24.0, 0.23.4, 0.23.3, 0.23.2, 0.23.1, 0.23.0, 0.22.0, 0.21.1, 0.21.0, 0.20.3, 0.20.2, 0.20.1, 0.20.0, 0.19.2, 0.19.1, 0.19.0, 0.18.1, 0.18.0, 0.17.1, 0.17.0, 0.16.2, 0.16.1, 0.16.0, 0.15.2, 0.15.1, 0.15.0, 0.14.1, 0.14.0, 0.13.1, 0.13.0, 0.12.0, 0.11.0, 0.10.1, 0.10.0, 0.9.1, 0.9.0, 0.8.1, 0.8.0, 0.7.3, 0.7.2, 0.7.1, 0.7.0, 0.6.1, 0.6.0, 0.5.0, 0.4.3, 0.4.2, 0.4.1, 0.4.0, 0.3.0, 0.2, 0.1
 
-[notice] A new release of pip is available: 25.0.1 -> 26.1.1
+[notice] A new release of pip is available: 25.0.1 -> 26.1.2
 [notice] To update, run: python.exe -m pip install --upgrade pip
 ```
 
 ## 7. Manual Review Guidance
 
 - Compare this report with the Markdown environment documents under docs.
-- Update a document only when version, executable path, environment variable, npm prefix/cache, uv directory, Git global config, or Clash proxy strategy changed.
-- Do not update long-term documents for dynamic Clash node, public IP, traffic usage, active connections, or temporary proxy variables.
+- Update a document only when version, executable path, environment variable, npm prefix/cache, uv directory, Git global config, or proxy strategy changed.
+- Do not update long-term documents for dynamic proxy node, public IP, traffic usage, active connections, or temporary proxy variables.
 - This script only generates reports. It does not modify system configuration.
 

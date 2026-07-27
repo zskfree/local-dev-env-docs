@@ -66,12 +66,12 @@ $snapshot = [ordered]@{
         python_uv = Join-Path $DocsDir "windows11_python_uv_environment_memory_clean.md"
         git_vscode = Join-Path $DocsDir "windows11_git_vscode_environment_memory_clean.md"
         node_npm = Join-Path $DocsDir "windows11_nodejs_npm_environment_memory_clean.md"
-        clash_network = Join-Path $DocsDir "windows11_clash_network_environment.md"
+        network_proxy = Join-Path $DocsDir "windows11_network_proxy_environment.md"
     }
     python_uv = [ordered]@{}
     git_vscode = [ordered]@{}
     node_npm = [ordered]@{}
-    clash_network = [ordered]@{}
+    network_proxy = [ordered]@{}
     connectivity = [ordered]@{}
 }
 
@@ -131,17 +131,21 @@ $snapshot.node_npm.npm_registry = Run-Cmd 'npm config get registry'
 $snapshot.node_npm.npm_proxy = Run-Cmd 'npm config get proxy'
 $snapshot.node_npm.npm_https_proxy = Run-Cmd 'npm config get https-proxy'
 
-# Clash / Network
-$snapshot.clash_network.install_dir = "E:\App\clash\Clash Verge"
-$snapshot.clash_network.config_dir = "C:\Users\zsk\AppData\Roaming\io.github.clash-verge-rev.clash-verge-rev"
-$snapshot.clash_network.logs_dir = "C:\Users\zsk\AppData\Roaming\io.github.clash-verge-rev.clash-verge-rev\logs"
-$snapshot.clash_network.clash_verge_exe_exists = Get-PathExists "E:\App\clash\Clash Verge\clash-verge.exe"
-$snapshot.clash_network.verge_mihomo_exe_exists = Get-PathExists "E:\App\clash\Clash Verge\verge-mihomo.exe"
-$snapshot.clash_network.verge_mihomo_alpha_exe_exists = Get-PathExists "E:\App\clash\Clash Verge\verge-mihomo-alpha.exe"
-$snapshot.clash_network.config_dir_exists = Get-PathExists $snapshot.clash_network.config_dir
-$snapshot.clash_network.logs_dir_exists = Get-PathExists $snapshot.clash_network.logs_dir
-$snapshot.clash_network.processes = Run-Cmd 'Get-Process | Where-Object { $_.ProcessName -match ''clash|verge|mihomo'' } | Select-Object ProcessName, Id, Path | Format-Table -AutoSize'
-$snapshot.clash_network.env_proxy = [ordered]@{
+# Network / Proxy (v2rayN)
+$snapshot.network_proxy.install_dir = "E:\App\clash\v2rayN-windows-64"
+$snapshot.network_proxy.gui_config = "E:\App\clash\v2rayN-windows-64\guiConfigs\guiNConfig.json"
+$snapshot.network_proxy.core_config = "E:\App\clash\v2rayN-windows-64\binConfigs\config.json"
+$snapshot.network_proxy.logs_dir = "E:\App\clash\v2rayN-windows-64\guiLogs"
+$snapshot.network_proxy.v2rayn_exe_exists = Get-PathExists "E:\App\clash\v2rayN-windows-64\v2rayN.exe"
+$snapshot.network_proxy.xray_exe_exists = Get-PathExists "E:\App\clash\v2rayN-windows-64\bin\xray\xray.exe"
+$snapshot.network_proxy.mihomo_exe_exists = Get-PathExists "E:\App\clash\v2rayN-windows-64\bin\mihomo\mihomo.exe"
+$snapshot.network_proxy.sing_box_exe_exists = Get-PathExists "E:\App\clash\v2rayN-windows-64\bin\sing_box\sing-box.exe"
+$snapshot.network_proxy.gui_config_exists = Get-PathExists $snapshot.network_proxy.gui_config
+$snapshot.network_proxy.core_config_exists = Get-PathExists $snapshot.network_proxy.core_config
+$snapshot.network_proxy.logs_dir_exists = Get-PathExists $snapshot.network_proxy.logs_dir
+$snapshot.network_proxy.processes = Run-Cmd 'Get-Process | Where-Object { $_.ProcessName -match ''v2rayN|xray|mihomo|sing-box|clash|verge'' } | Select-Object ProcessName, Id, Path | Format-Table -AutoSize'
+$snapshot.network_proxy.system_proxy = Run-Cmd 'Get-ItemProperty -Path ''HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings'' | Select-Object ProxyEnable, ProxyServer | Format-List'
+$snapshot.network_proxy.env_proxy = [ordered]@{
     HTTP_PROXY_upper = $env:HTTP_PROXY
     HTTPS_PROXY_upper = $env:HTTPS_PROXY
     http_proxy_lower = $env:http_proxy
@@ -213,18 +217,18 @@ foreach ($k in @($snapshot.node_npm.Keys)) {
     Add-Section -Lines $md -Title $k -Value $snapshot.node_npm[$k]
 }
 
-$md.Add("## 5. Clash / Network")
+$md.Add("## 5. Network / Proxy")
 $md.Add("")
-foreach ($k in @($snapshot.clash_network.Keys)) {
+foreach ($k in @($snapshot.network_proxy.Keys)) {
     if ($k -ne "env_proxy") {
-        Add-Section -Lines $md -Title $k -Value $snapshot.clash_network[$k]
+        Add-Section -Lines $md -Title $k -Value $snapshot.network_proxy[$k]
     }
 }
 $md.Add("### proxy environment variables")
 $md.Add("")
 $md.Add('```text')
-foreach ($k in @($snapshot.clash_network.env_proxy.Keys)) {
-    $md.Add("$k=$($snapshot.clash_network.env_proxy[$k])")
+foreach ($k in @($snapshot.network_proxy.env_proxy.Keys)) {
+    $md.Add("$k=$($snapshot.network_proxy.env_proxy[$k])")
 }
 $md.Add('```')
 $md.Add("")
@@ -238,8 +242,8 @@ foreach ($k in @($snapshot.connectivity.Keys)) {
 $md.Add("## 7. Manual Review Guidance")
 $md.Add("")
 $md.Add("- Compare this report with the Markdown environment documents under `docs`.")
-$md.Add("- Update a document only when version, executable path, environment variable, npm prefix/cache, uv directory, Git global config, or Clash proxy strategy changed.")
-$md.Add("- Do not update long-term documents for dynamic Clash node, public IP, traffic usage, active connections, or temporary proxy variables.")
+$md.Add("- Update a document only when version, executable path, environment variable, npm prefix/cache, uv directory, Git global config, or proxy strategy changed.")
+$md.Add("- Do not update long-term documents for dynamic proxy node, public IP, traffic usage, active connections, or temporary proxy variables.")
 $md.Add("- This script only generates reports. It does not modify system configuration.")
 $md.Add("")
 

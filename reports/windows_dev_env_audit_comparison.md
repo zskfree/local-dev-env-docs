@@ -12,7 +12,7 @@ Generated at: 2026-05-27 17:26
 - `docs\windows11_python_uv_environment_memory_clean.md`
 - `docs\windows11_git_vscode_environment_memory_clean.md`
 - `docs\windows11_nodejs_npm_environment_memory_clean.md`
-- `docs\windows11_clash_network_environment.md`
+- `docs\windows11_network_proxy_environment.md`
 
 ## Matched Items
 
@@ -34,7 +34,7 @@ Generated at: 2026-05-27 17:26
   - Refreshed latest audit time only.
 - `docs\windows11_nodejs_npm_environment_memory_clean.md`
   - Refreshed latest audit time only.
-- `docs\windows11_clash_network_environment.md`
+- `docs\windows11_network_proxy_environment.md`
   - Refreshed latest audit time only.
 
 ## Manual Confirmation Needed

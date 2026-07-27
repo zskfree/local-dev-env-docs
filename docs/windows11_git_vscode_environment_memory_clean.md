@@ -1,7 +1,7 @@
 # Windows 11 Git / VS Code 环境记忆文档
 
 > 记录日期：2026-05-27  
-> 最近核查：2026-06-02 11:33  
+> 最近核查：2026-07-27 09:43  
 > 适用对象：后续大模型、开发工具、本人排查环境问题时读取。  
 > 读取场景：涉及 Git、GitHub、Git 凭据、Git 代理、默认分支、VS Code 编辑器、Python/Node 项目的版本管理时，优先读取本文件。
 
@@ -37,7 +37,7 @@ Git 默认编辑器：VS Code
 
 VS Code 路径：D:\vscode\Microsoft VS Code\bin\code
 VS Code 命令行：可用
-VS Code 版本：1.122.1 x64
+VS Code 版本：1.129.0 x64
 ```
 
 ---
@@ -144,8 +144,8 @@ code --version
 当前预期：
 
 ```text
-1.122.1
-8761a5560cfd65fdd19ce7e2bd18dab5c0a4d84e
+1.129.0
+125df4672b8a6a34975303c6b0baa124e560a4f7
 x64
 ```
 
@@ -272,7 +272,7 @@ git clone https://github.com/<用户名>/<仓库名>.git
 
 ---
 
-## 共用网络 / Clash 规则（适用于 Python、Node、Git）
+## 共用网络 / v2rayN 规则（适用于 Python、Node、Git）
 
 > 该小节可在三份环境文档中共用。后续模型处理网络问题时，应优先遵循这里的顺序，不要一上来写入全局代理。
 
@@ -280,20 +280,22 @@ git clone https://github.com/<用户名>/<仓库名>.git
 
 ```text
 用户网络环境：中国大陆
-代理工具：Clash Verge
+代理工具：v2rayN（已替代 Clash Verge）
+内核：Xray 26.6.1
 虚拟网卡 / TUN 模式：已开启
-系统代理：未开启
-代理端口：7897
+系统代理：关闭（一般不同时开启 TUN 模式和系统代理）
+代理端口：10808
+链式代理：有时开启，有时不开启（用户按需切换）
 PowerShell 临时代理格式：支持复制环境变量
 ```
 
 默认判断：
 
 ```text
-1. 目前主要依靠 Clash Verge 的虚拟网卡 / TUN 模式接管命令行网络请求。
-2. Python / uv / pip、Node / npm / npx、Git、VS Code 的网络请求通常可能被 TUN 规则接管。
+1. 目前主要依靠 v2rayN 的 TUN 模式接管系统及命令行网络请求，一般不同时开启系统代理。
+2. Python / uv / pip、Node / npm / npx、Git、VS Code 的网络请求通常被 TUN 规则接管。
 3. 当前不建议默认写入任何工具的全局代理配置。
-4. 写死全局代理后，如果 Clash 未开启，相关工具可能反而无法联网。
+4. 写死全局代理后，如果 v2rayN 未开启，相关工具可能反而无法联网。
 ```
 
 推荐排查顺序：
@@ -301,8 +303,8 @@ PowerShell 临时代理格式：支持复制环境变量
 ```powershell
 # 1. 先直接测试目标工具是否能联网
 # 2. 如果失败，再仅对当前 PowerShell 窗口设置临时代理
-$env:HTTP_PROXY="http://127.0.0.1:7897"
-$env:HTTPS_PROXY="http://127.0.0.1:7897"
+$env:HTTP_PROXY="http://127.0.0.1:10808"
+$env:HTTPS_PROXY="http://127.0.0.1:10808"
 
 # 3. 重试对应工具命令
 # 4. 只有长期失败时，才考虑写入工具级全局代理
@@ -311,7 +313,7 @@ $env:HTTPS_PROXY="http://127.0.0.1:7897"
 操作原则：
 
 ```text
-优先级 1：依赖 Clash Verge 虚拟网卡 / TUN 模式。
+优先级 1：依赖 v2rayN 虚拟网卡 / TUN 模式。
 优先级 2：当前 PowerShell 临时代理 HTTP_PROXY / HTTPS_PROXY。
 优先级 3：工具级全局代理配置，例如 npm config 或 git config。
 优先级 4：如果使用了全局代理，必须同时给出取消代理命令。
@@ -321,15 +323,15 @@ Git 专用代理命令，仅在长期失败时使用：
 
 ```powershell
 # 全局代理
-git config --global http.proxy http://127.0.0.1:7897
-git config --global https.proxy http://127.0.0.1:7897
+git config --global http.proxy http://127.0.0.1:10808
+git config --global https.proxy http://127.0.0.1:10808
 
 # 取消全局代理
 git config --global --unset http.proxy
 git config --global --unset https.proxy
 
 # 只给 GitHub 配代理
-git config --global http.https://github.com.proxy http://127.0.0.1:7897
+git config --global http.https://github.com.proxy http://127.0.0.1:10808
 
 # 取消 GitHub 专用代理
 git config --global --unset http.https://github.com.proxy

@@ -142,7 +142,7 @@ $snapshot = [ordered]@{
     python_uv = [ordered]@{}
     git_vscode = [ordered]@{}
     node_npm = [ordered]@{}
-    clash_network = [ordered]@{}
+    network_proxy = [ordered]@{}
     connectivity = [ordered]@{}
 }
 
@@ -243,16 +243,31 @@ $snapshot.node_npm.npm_proxy = Run-Cmd 'npm config get proxy'
 $snapshot.node_npm.npm_https_proxy = Run-Cmd 'npm config get https-proxy'
 $snapshot.node_npm.npm_userconfig = Run-Cmd 'npm config get userconfig'
 
-$snapshot.clash_network.common_paths = [ordered]@{
-    "E:\App\clash\Clash Verge\clash-verge.exe" = Get-PathExists "E:\App\clash\Clash Verge\clash-verge.exe"
-    "E:\App\clash\Clash Verge\verge-mihomo.exe" = Get-PathExists "E:\App\clash\Clash Verge\verge-mihomo.exe"
-    "E:\App\clash\Clash Verge\verge-mihomo-alpha.exe" = Get-PathExists "E:\App\clash\Clash Verge\verge-mihomo-alpha.exe"
-    "$env:APPDATA\io.github.clash-verge-rev.clash-verge-rev" = Get-PathExists "$env:APPDATA\io.github.clash-verge-rev.clash-verge-rev"
-    "$env:APPDATA\io.github.clash-verge-rev.clash-verge-rev\logs" = Get-PathExists "$env:APPDATA\io.github.clash-verge-rev.clash-verge-rev\logs"
+$snapshot.network_proxy.common_paths = [ordered]@{
+    v2rayn_exe_exists = [ordered]@{
+        path = "E:\App\clash\v2rayN-windows-64\v2rayN.exe"
+        exists = Get-PathExists "E:\App\clash\v2rayN-windows-64\v2rayN.exe"
+    }
+    xray_exe_exists = [ordered]@{
+        path = "E:\App\clash\v2rayN-windows-64\bin\xray.exe"
+        exists = Get-PathExists "E:\App\clash\v2rayN-windows-64\bin\xray.exe"
+    }
+    mihomo_exe_exists = [ordered]@{
+        path = "E:\App\clash\v2rayN-windows-64\bin\mihomo.exe"
+        exists = Get-PathExists "E:\App\clash\v2rayN-windows-64\bin\mihomo.exe"
+    }
+    config_dir = [ordered]@{
+        path = "E:\App\clash\v2rayN-windows-64\guiConfigs"
+        exists = Get-PathExists "E:\App\clash\v2rayN-windows-64\guiConfigs"
+    }
+    logs_dir = [ordered]@{
+        path = "E:\App\clash\v2rayN-windows-64\guiLogs"
+        exists = Get-PathExists "E:\App\clash\v2rayN-windows-64\guiLogs"
+    }
 }
-$snapshot.clash_network.processes = Run-Cmd 'Get-Process | Where-Object { $_.ProcessName -match ''clash|verge|mihomo'' } | Select-Object ProcessName, Id, Path | Format-Table -AutoSize'
-$snapshot.clash_network.port_7897 = Run-Cmd 'Get-NetTCPConnection -LocalPort 7897 -ErrorAction SilentlyContinue | Select-Object LocalAddress, LocalPort, State, OwningProcess | Format-Table -AutoSize'
-$snapshot.clash_network.env_proxy = [ordered]@{
+$snapshot.network_proxy.processes = Run-Cmd 'Get-Process | Where-Object { $_.ProcessName -match ''v2rayN|xray|mihomo|sing-box|clash|verge'' } | Select-Object ProcessName, Id, Path | Format-Table -AutoSize'
+$snapshot.network_proxy.port_10808 = Run-Cmd 'Get-NetTCPConnection -LocalPort 10808 -ErrorAction SilentlyContinue | Select-Object LocalAddress, LocalPort, State, OwningProcess | Format-Table -AutoSize'
+$snapshot.network_proxy.env_proxy = [ordered]@{
     HTTP_PROXY_upper = $env:HTTP_PROXY
     HTTPS_PROXY_upper = $env:HTTPS_PROXY
     http_proxy_lower = $env:http_proxy
@@ -316,10 +331,10 @@ foreach ($k in @($snapshot.node_npm.Keys)) {
     Add-Section -Lines $report -Title $k -Value ($snapshot.node_npm[$k] | ConvertTo-Json -Depth 8)
 }
 
-$report.Add("## 6. Clash / Network")
+$report.Add("## 6. Network / Proxy")
 $report.Add("")
-foreach ($k in @($snapshot.clash_network.Keys)) {
-    Add-Section -Lines $report -Title $k -Value ($snapshot.clash_network[$k] | ConvertTo-Json -Depth 8)
+foreach ($k in @($snapshot.network_proxy.Keys)) {
+    Add-Section -Lines $report -Title $k -Value ($snapshot.network_proxy[$k] | ConvertTo-Json -Depth 8)
 }
 
 $report.Add("## 7. Connectivity")
@@ -422,22 +437,22 @@ $nodeDoc = New-Doc "Windows 11 Node.js / npm Environment Memory" "Node.js, npm, 
     $lines.Add("- Do not write npm global proxy settings by default.")
 }
 
-$clashDoc = New-Doc "Windows 11 Clash / Network Environment Memory" "Clash Verge, local proxy state, proxy variables, and connectivity checks" {
+$networkProxyDoc = New-Doc "Windows 11 Network / Proxy Environment Memory" "v2rayN, local proxy state, proxy variables, and connectivity checks" {
     param($lines)
     $lines.Add("## Summary")
     $lines.Add("")
     $lines.Add("### Common Paths")
     $lines.Add("")
-    foreach ($k in @($snapshot.clash_network.common_paths.Keys)) { Add-KeyValue $lines $k $snapshot.clash_network.common_paths[$k] }
+    foreach ($k in @($snapshot.network_proxy.common_paths.Keys)) { Add-KeyValue $lines $k $snapshot.network_proxy.common_paths[$k] }
     $lines.Add("")
     $lines.Add("### Processes")
     $lines.Add("")
-    Add-KeyValue $lines "Clash/verge/mihomo processes" $snapshot.clash_network.processes
-    Add-KeyValue $lines "Local port 7897" $snapshot.clash_network.port_7897
+    Add-KeyValue $lines "Proxy processes (v2rayN/xray/mihomo/sing-box/clash/verge)" $snapshot.network_proxy.processes
+    Add-KeyValue $lines "Local port 10808" $snapshot.network_proxy.port_10808
     $lines.Add("")
     $lines.Add("## Proxy Environment Variables")
     $lines.Add("")
-    foreach ($k in @($snapshot.clash_network.env_proxy.Keys)) { Add-KeyValue $lines $k $snapshot.clash_network.env_proxy[$k] }
+    foreach ($k in @($snapshot.network_proxy.env_proxy.Keys)) { Add-KeyValue $lines $k $snapshot.network_proxy.env_proxy[$k] }
     $lines.Add("")
     $lines.Add("## Connectivity")
     $lines.Add("")
@@ -445,7 +460,7 @@ $clashDoc = New-Doc "Windows 11 Clash / Network Environment Memory" "Clash Verge
     $lines.Add("")
     $lines.Add("## Rules")
     $lines.Add("")
-    $lines.Add("- Prefer Clash Verge TUN or virtual adapter mode when that is the real machine strategy.")
+    $lines.Add("- Prefer proxy TUN or virtual adapter mode when that is the real machine strategy.")
     $lines.Add("- Do not write Git, npm, pip, or uv global proxy settings by default.")
     $lines.Add("- Treat proxy environment variables as temporary unless confirmed persistent.")
 }
@@ -454,7 +469,7 @@ $docMap = [ordered]@{
     "windows11_python_uv_environment_memory_clean.md" = $pythonDoc
     "windows11_git_vscode_environment_memory_clean.md" = $gitDoc
     "windows11_nodejs_npm_environment_memory_clean.md" = $nodeDoc
-    "windows11_clash_network_environment.md" = $clashDoc
+    "windows11_network_proxy_environment.md" = $networkProxyDoc
 }
 
 foreach ($fileName in @($docMap.Keys)) {

@@ -41,8 +41,8 @@ Do not read all environment documents by default. Read only the documents needed
 - Node.js, npm, npx, frontend projects, Vite, Vue, React, Next.js, npm global tools, npm cache:
   read `docs/windows11_nodejs_npm_environment_memory_clean.md`.
 
-- Network, proxy, Clash Verge, GitHub access failure, npm/pip/uv download failure:
-  read `docs/windows11_clash_network_environment.md`.
+- Network, proxy, v2rayN, GitHub access failure, npm/pip/uv download failure:
+  read `docs/windows11_network_proxy_environment.md`.
 
 - Environment audit for an already documented machine, or documentation synchronization after a tool/path/version change:
   read `.agents/skills/windows_dev_env_audit_skill/SKILL.md` and follow it.
@@ -65,14 +65,14 @@ Do not read all environment documents by default. Read only the documents needed
 - Git default branch is `main`.
 - Git credentials use Git Credential Manager.
 - VS Code CLI `code` is available.
-- Clash Verge uses TUN / virtual network adapter mode, usually on port `7897`.
+- v2rayN uses TUN / virtual network adapter mode, usually on port `10808`.
 - Do not write global proxy settings for Git, npm, pip, or uv by default.
 
 ## Prohibited Default Actions
 
 Do not do the following unless the user explicitly asks:
 
-- Reinstall Python, uv, Git, Node.js, VS Code, or Clash Verge.
+- Reinstall Python, uv, Git, Node.js, VS Code, or v2rayN.
 - Move the development environment back to drive C.
 - Modify PATH, environment variables, npm prefix, uv directories, or Git global configuration.
 - Write global Git/npm/pip/uv proxy settings.

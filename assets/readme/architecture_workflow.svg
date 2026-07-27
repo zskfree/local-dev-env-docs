@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="100%" height="100%">
+  <title>Audit &amp; Memory Workflow Diagram</title>
+  <defs>
+    <linearGradient id="wfBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+
+    <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="240" rx="12" fill="url(#wfBg)" stroke="#334155" stroke-width="1" />
+
+  <!-- Title -->
+  <text x="40" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#38BDF8" letter-spacing="1">AUDIT &amp; MEMORY WORKFLOW · 零改变只读流</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(40, 75)">
+    <rect width="320" height="125" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5" />
+    <circle cx="30" cy="30" r="14" fill="#0284C7" />
+    <text x="30" y="35" font-family="-apple-system, sans-serif" font-size="14" font-weight="bold" fill="#F8FAFC" text-anchor="middle">1</text>
+    <text x="56" y="35" font-family="-apple-system, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">真实环境无损检测</text>
+    <text x="20" y="70" font-family="-apple-system, sans-serif" font-size="13" fill="#94A3B8">· 运行 PowerShell 审计脚本</text>
+    <text x="20" y="92" font-family="-apple-system, sans-serif" font-size="13" fill="#94A3B8">· 检索 Python/Git/Node/Proxy 真实配置</text>
+    <text x="20" y="110" font-family="-apple-system, sans-serif" font-size="11" fill="#38BDF8" font-style="italic">绝对禁止更改系统 PATH/环境变量/软件安装</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <path d="M 380 137 L 420 137" stroke="url(#arrowGrad)" stroke-width="3" stroke-dasharray="4 2" />
+  <polygon points="420,132 430,137 420,142" fill="#818CF8" />
+
+  <!-- Step 2 -->
+  <g transform="translate(440, 75)">
+    <rect width="320" height="125" rx="10" fill="#1E293B" stroke="#818CF8" stroke-width="1.5" />
+    <circle cx="30" cy="30" r="14" fill="#4338CA" />
+    <text x="30" y="35" font-family="-apple-system, sans-serif" font-size="14" font-weight="bold" fill="#F8FAFC" text-anchor="middle">2</text>
+    <text x="56" y="35" font-family="-apple-system, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">差异比对与决策</text>
+    <text x="20" y="70" font-family="-apple-system, sans-serif" font-size="13" fill="#94A3B8">· 自动生成 Markdown + JSON 报告</text>
+    <text x="20" y="92" font-family="-apple-system, sans-serif" font-size="13" fill="#94A3B8">· 比对内存文档 docs/ 现有指标</text>
+    <text x="20" y="110" font-family="-apple-system, sans-serif" font-size="11" fill="#A5B4FC" font-style="italic">过滤临时出口 IP/流量等动态扰动数据</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <path d="M 780 137 L 820 137" stroke="url(#arrowGrad)" stroke-width="3" stroke-dasharray="4 2" />
+  <polygon points="820,132 830,137 820,142" fill="#C084FC" />
+
+  <!-- Step 3 -->
+  <g transform="translate(840, 75)">
+    <rect width="320" height="125" rx="10" fill="#1E293B" stroke="#C084FC" stroke-width="1.5" />
+    <circle cx="30" cy="30" r="14" fill="#7E22CE" />
+    <text x="30" y="35" font-family="-apple-system, sans-serif" font-size="14" font-weight="bold" fill="#F8FAFC" text-anchor="middle">3</text>
+    <text x="56" y="35" font-family="-apple-system, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">记忆文档同步持久化</text>
+    <text x="20" y="70" font-family="-apple-system, sans-serif" font-size="13" fill="#94A3B8">· 仅更新产生实效变更的 Markdown</text>
+    <text x="20" y="92" font-family="-apple-system, sans-serif" font-size="13" fill="#94A3B8">· 刷新核查时间戳与快捷判断摘要</text>
+    <text x="20" y="110" font-family="-apple-system, sans-serif" font-size="11" fill="#E9D5FF" font-style="italic">为 AI 编码助手提供准确无偏的上下文</text>
+  </g>
+</svg>

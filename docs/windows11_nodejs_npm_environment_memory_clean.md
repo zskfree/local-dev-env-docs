@@ -1,7 +1,7 @@
 # Windows 11 Node.js / npm 环境记忆文档
 
 > 记录日期：2026-05-27  
-> 最近核查：2026-06-02 11:33  
+> 最近核查：2026-07-27 09:43  
 > 适用对象：后续大模型、开发工具、本人排查环境问题时读取。  
 > 读取场景：涉及 Node.js、npm、npx、npm 全局工具、npm cache、前端项目、npm registry、PowerShell 执行策略或 Node 网络问题时，优先读取本文件。
 
@@ -344,7 +344,7 @@ npm uninstall -g 包名
 
 ---
 
-## 共用网络 / Clash 规则（适用于 Python、Node、Git）
+## 共用网络 / v2rayN 规则（适用于 Python、Node、Git）
 
 > 该小节可在三份环境文档中共用。后续模型处理网络问题时，应优先遵循这里的顺序，不要一上来写入全局代理。
 
@@ -352,20 +352,22 @@ npm uninstall -g 包名
 
 ```text
 用户网络环境：中国大陆
-代理工具：Clash Verge
+代理工具：v2rayN（已替代 Clash Verge）
+内核：Xray 26.6.1
 虚拟网卡 / TUN 模式：已开启
-系统代理：未开启
-代理端口：7897
+系统代理：关闭（一般不同时开启 TUN 模式和系统代理）
+代理端口：10808
+链式代理：有时开启，有时不开启（用户按需切换）
 PowerShell 临时代理格式：支持复制环境变量
 ```
 
 默认判断：
 
 ```text
-1. 目前主要依靠 Clash Verge 的虚拟网卡 / TUN 模式接管命令行网络请求。
-2. Python / uv / pip、Node / npm / npx、Git、VS Code 的网络请求通常可能被 TUN 规则接管。
+1. 目前主要依靠 v2rayN 的 TUN 模式接管系统及命令行网络请求，一般不同时开启系统代理。
+2. Python / uv / pip、Node / npm / npx、Git、VS Code 的网络请求通常被 TUN 规则接管。
 3. 当前不建议默认写入任何工具的全局代理配置。
-4. 写死全局代理后，如果 Clash 未开启，相关工具可能反而无法联网。
+4. 写死全局代理后，如果 v2rayN 未开启，相关工具可能反而无法联网。
 ```
 
 推荐排查顺序：
@@ -373,8 +375,8 @@ PowerShell 临时代理格式：支持复制环境变量
 ```powershell
 # 1. 先直接测试目标工具是否能联网
 # 2. 如果失败，再仅对当前 PowerShell 窗口设置临时代理
-$env:HTTP_PROXY="http://127.0.0.1:7897"
-$env:HTTPS_PROXY="http://127.0.0.1:7897"
+$env:HTTP_PROXY="http://127.0.0.1:10808"
+$env:HTTPS_PROXY="http://127.0.0.1:10808"
 
 # 3. 重试对应工具命令
 # 4. 只有长期失败时，才考虑写入工具级全局代理
@@ -383,7 +385,7 @@ $env:HTTPS_PROXY="http://127.0.0.1:7897"
 操作原则：
 
 ```text
-优先级 1：依赖 Clash Verge 虚拟网卡 / TUN 模式。
+优先级 1：依赖 v2rayN 虚拟网卡 / TUN 模式。
 优先级 2：当前 PowerShell 临时代理 HTTP_PROXY / HTTPS_PROXY。
 优先级 3：工具级全局代理配置，例如 npm config 或 git config。
 优先级 4：如果使用了全局代理，必须同时给出取消代理命令。
@@ -392,8 +394,8 @@ $env:HTTPS_PROXY="http://127.0.0.1:7897"
 npm 专用代理命令，仅在长期失败时使用：
 
 ```powershell
-npm config set proxy http://127.0.0.1:7897
-npm config set https-proxy http://127.0.0.1:7897
+npm config set proxy http://127.0.0.1:10808
+npm config set https-proxy http://127.0.0.1:10808
 
 npm config delete proxy
 npm config delete https-proxy
@@ -438,6 +440,6 @@ D:\vscode\Microsoft VS Code      # VS Code，code 命令可用
 1. 安装全局 Node 工具时，直接使用 npm install -g，目标目录为 D:\nodejs\npm-global。
 2. 排查 npm 空间占用时，优先检查 D:\nodejs\npm-cache 和 D:\nodejs\npm-global。
 3. npm 慢时，优先建议单次 --registry=https://registry.npmmirror.com。
-4. npm 无法联网时，先按共用网络 / Clash 规则使用临时代理，不要直接写入 npm 全局代理。
+4. npm 无法联网时，先按共用网络 / v2rayN 规则使用临时代理，不要直接写入 npm 全局代理。
 5. PowerShell 脚本策略问题复现时，先用 npm.cmd / npx.cmd 临时绕过，再考虑 CurrentUser RemoteSigned。
 ```
