@@ -39,6 +39,7 @@ docs\windows11_python_uv_environment_memory_clean.md
 docs\windows11_git_vscode_environment_memory_clean.md
 docs\windows11_nodejs_npm_environment_memory_clean.md
 docs\windows11_network_proxy_environment.md
+docs\windows11_global_dev_environment_rules_prompt.md
 ```
 
 ## 适用场景
@@ -56,7 +57,8 @@ docs\windows11_network_proxy_environment.md
 1. 先运行审计脚本采集真实系统指标。
 2. 将生成的审计报告与 docs/ 下的记忆文档进行对比。
 3. 若真实环境产生实效变更，仅更新受影响的 Markdown 记忆文件。
-4. 除非用户显式要求，否则绝不修改用户的系统配置。
+4. 每次完成环境核查后，必须同步将最新的全局配置更新至单独文档 `docs/windows11_global_dev_environment_rules_prompt.md`。
+5. 除非用户显式要求，否则绝不修改用户的系统配置。
 ```
 
 ## 审计工作流
@@ -128,25 +130,60 @@ reports\windows_dev_env_audit_snapshot.json
 - 临时 PowerShell 变量 $env:HTTP_PROXY / HTTPS_PROXY 的值
 ```
 
-### 4. 增量同步 Markdown 文档
+### 4. 增量同步 Markdown 文档与全局规则文件
 当确认存在真实有效的变更时：
 1. 仅修改 `docs/` 下受影响的 Markdown 文件。
 2. 保持文档精炼简洁。
 3. 更新文件的“最近核查”时间戳。
 4. 更新快速判断摘要区。
-5. 严禁改写或重写无关章节。
-6. 严禁自动修改系统设置。
+5. **同步将最新提取的全局配置写回单独文档 [docs/windows11_global_dev_environment_rules_prompt.md](file:///d:/local-dev-env-docs/docs/windows11_global_dev_environment_rules_prompt.md)，严禁包含任何前缀注释、同步时间戳或说明性废话，保持文件内容 100% 纯粹与 Token 极简。**
+6. 严禁改写或重写无关章节。
+7. 严禁自动修改系统设置。
 
-### 5. 汇报审计结果
-最终向用户汇报的内容应包含：
-```text
-- 审计脚本是否执行成功
-- 生成的报告文件路径
-- 已核查的记忆文档列表
-- 完全一致的配置项
-- 产生变更的配置项
-- 已更新的 Markdown 文档
-- 是否需要用户手动确认的疑难项
+### 5. 汇报审计结果与自动同步全局自定义指令 Prompt
+最终向用户汇报的内容必须包含：
+1. 审计脚本执行状态与报告文件路径。
+2. 差异核查结论（完全一致或产生的变动点）。
+3. 已更新的 `docs/` Markdown 记忆文件（包括 [windows11_global_dev_environment_rules_prompt.md](file:///d:/local-dev-env-docs/docs/windows11_global_dev_environment_rules_prompt.md)）。
+4. **【强制输出】在回复中同步输出已更新的全局自定义指令 Prompt 代码块**：
+
+```markdown
+# Windows 11 本地开发环境与 Agent 行为规范
+
+在这台 Windows 11 电脑上执行任务时，必须遵守以下规范（**仅在遇到对应模块复杂疑难或排障时按需读取记忆链接，切勿默认读取全量文档**）：
+
+## 1. 核心开发环境
+- **Python / uv** [仅排障时按需读取](file:///d:/local-dev-env-docs/docs/windows11_python_uv_environment_memory_clean.md)：
+  - 解释器：`<Python主解释器绝对路径>`
+  - uv 可执行文件：`<uv.exe绝对路径>`
+  - 必须优先使用 `uv` 管理依赖，强制使用项目局部 `.venv`，**严禁**使用全局 `pip install` 安装日常依赖。
+- **Git / VS Code** [仅排障时按需读取](file:///d:/local-dev-env-docs/docs/windows11_git_vscode_environment_memory_clean.md)：
+  - Git：`<git.exe绝对路径>`，默认分支 `<默认分支名>`，凭据助手 `<凭据助手名>`。
+  - 编辑器：VS Code (`"<code绝对路径>" --wait`)。
+- **Node.js / npm** [仅排障时按需读取](file:///d:/local-dev-env-docs/docs/windows11_nodejs_npm_environment_memory_clean.md)：
+  - Node.js：`<node.exe绝对路径>`
+  - npm 全局目录：`<npm prefix绝对路径>`，缓存 `<npm cache绝对路径>`。
+
+## 2. 全局网络与代理排障 [仅排障时按需读取](file:///d:/local-dev-env-docs/docs/windows11_network_proxy_environment.md)
+- **默认代理**：使用 `<代理工具名>` (<内核名>)，主要依靠 **TUN 模式（虚拟网卡模式）** 接管系统及命令行流量（系统代理默认关闭），本地入站端口 `<端口号>`。
+- **排障约束**：
+  - 网络异常时，优先依赖系统 TUN 模式。
+  - **严禁**写入任何工具的全局代理配置（绝对禁止执行如 `git config --global http.proxy`、`npm config set proxy` 等命令）。
+  - 若必须代理，仅限在当前 PowerShell 会话设置临时变量：
+    `$env:HTTP_PROXY="http://127.0.0.1:<端口号>"; $env:HTTPS_PROXY="http://127.0.0.1:<端口号>"`
+
+## 3. Python / uv 项目执行流
+处理 Python 项目时，必须遵循以下标准命令链：
+- **新建项目**：`uv init` -> `uv python pin 3.12` -> `uv add <包名>` -> `uv run python <脚本>` -> `uv sync`。
+- **已有 uv 项目**：`uv sync` -> `uv run python <脚本>`。
+- **老旧项目 (仅 requirements.txt)**：`uv venv` -> `uv pip install -r requirements.txt` -> `uv run python <脚本>`。
+- **依赖镜像源**：若遇到官方源下载极慢或失败，允许附加国内镜像后缀进行安装：
+  `--index-url https://pypi.tuna.tsinghua.edu.cn/simple` 
+  或向 `pyproject.toml` 中添加 `[[tool.uv.index]]` 节点指向清华源。
+
+## 4. 回复要求
+- 1. 请始终用中文（简体）进行回复。
+- 2. 必须完全以简体中文来进行内部推理和思考过程，这是一项严格的规定。
 ```
 
 ## 审计指标范围

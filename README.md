@@ -45,6 +45,7 @@
 | 🐙 [git_vscode_memory.md](file:///D:/local-dev-env-docs/docs/windows11_git_vscode_environment_memory_clean.md) | Git 2.54, VS Code, GCM | D 盘 Git 命令；默认 `main` 分支；GCM 凭据托管；VS Code 作为默认编辑器 |
 | 🟢 [node_npm_memory.md](file:///D:/local-dev-env-docs/docs/windows11_nodejs_npm_environment_memory_clean.md) | Node.js 24, npm 11, npx | 全局包 `D:\nodejs\npm-global`；缓存 `D:\nodejs\npm-cache`；官方源优先 |
 | 🌐 [network_proxy.md](file:///D:/local-dev-env-docs/docs/windows11_network_proxy_environment.md) | v2rayN, Xray, TUN 模式, 端口 | 优先依靠 **TUN 模式**接管流量，一般不同时开启系统代理，严禁写入工具级全局代理 |
+| 📝 [global_rules_prompt.md](file:///D:/local-dev-env-docs/docs/windows11_global_dev_environment_rules_prompt.md) | 全局自定义指令 / System Prompt | 整合 Python/uv、Git/VS Code、Node/npm 及 v2rayN 规范的标准 Agent 全局 Prompt，自动同步维护 |
 
 ---
 
@@ -97,7 +98,8 @@ D:\local-dev-env-docs
 ├─ .agents/
 │  ├─ AGENTS.md                                        # Agent 系统行为准则与环境审计规范
 │  └─ skills/
-│     └─ windows_dev_env_audit_skill/                  # 环境审计 Agent Skill 模块
+│     ├─ windows_dev_env_audit_skill/                  # 环境审计 Agent Skill 模块（含全局提示词自动生成）
+│     └─ windows_new_device_env_bootstrap_skill/       # 全局新设备环境初始化 Skill 模块
 └─ reports/                                            # 审计产生的无损对比报告 (Markdown & JSON)
 ```
 
