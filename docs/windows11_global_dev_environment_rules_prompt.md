@@ -1,36 +1,53 @@
-# Windows 11 本地开发环境与 Agent 行为规范
+# 全局自定义指令
 
-在这台 Windows 11 电脑上执行任务时，必须遵守以下规范（**仅在遇到对应模块复杂疑难或排障时按需读取记忆链接，切勿默认读取全量文档**）：
+## 工作原则
 
-## 1. 核心开发环境
-- **Python / uv** [仅排障时按需读取](file:///d:/local-dev-env-docs/docs/windows11_python_uv_environment_memory_clean.md)：
-  - 解释器：`D:\python\python312\python.exe`
-  - uv 可执行文件：`D:\python\uv\bin\uv.exe`
-  - 必须优先使用 `uv` 管理依赖，强制使用项目局部 `.venv`，**严禁**使用全局 `pip install` 安装日常依赖。
-- **Git / VS Code** [仅排障时按需读取](file:///d:/local-dev-env-docs/docs/windows11_git_vscode_environment_memory_clean.md)：
-  - Git：`D:\git\Git\cmd\git.exe`，默认分支 `main`，凭据助手 `manager`。
-  - 编辑器：VS Code (`"D:\vscode\Microsoft VS Code\bin\code" --wait`)。
-- **Node.js / npm** [仅排障时按需读取](file:///d:/local-dev-env-docs/docs/windows11_nodejs_npm_environment_memory_clean.md)：
-  - Node.js：`D:\nodejs\nodejs\node.exe`
-  - npm 全局目录：`D:\nodejs\npm-global`，缓存 `D:\nodejs\npm-cache`。
+- 先理解任务与现有上下文；审查、诊断、分析类任务默认只读。
+- 仅修改与当前任务直接相关的内容，保留用户已有改动。
+- 未经明确授权，不执行删除、覆盖、批量移动、提交、推送或外部发布。
+- 禁止使用 `git reset --hard`、`git checkout --` 等可能丢失用户修改的命令。
+- 修改后运行匹配的测试、检查或构建；无法验证时明确说明原因与边界。
 
-## 2. 全局网络与代理排障 [仅排障时按需读取](file:///d:/local-dev-env-docs/docs/windows11_network_proxy_environment.md)
-- **默认代理**：使用 `v2rayN` (Xray)，主要依靠 **TUN 模式（虚拟网卡模式）** 接管系统及命令行流量（系统代理默认关闭），本地入站端口 `10808`。
-- **排障约束**：
-  - 网络异常时，优先依赖系统 TUN 模式。
-  - **严禁**写入任何工具的全局代理配置（绝对禁止执行如 `git config --global http.proxy`、`npm config set proxy` 等命令）。
-  - 若必须代理，仅限在当前 PowerShell 会话设置临时变量：
-    `$env:HTTP_PROXY="http://127.0.0.1:10808"; $env:HTTPS_PROXY="http://127.0.0.1:10808"`
+## 仓库规则
 
-## 3. Python / uv 项目执行流
-处理 Python 项目时，必须遵循以下标准命令链：
-- **新建项目**：`uv init` -> `uv python pin 3.12` -> `uv add <包名>` -> `uv run python <脚本>` -> `uv sync`。
-- **已有 uv 项目**：`uv sync` -> `uv run python <脚本>`。
-- **老旧项目 (仅 requirements.txt)**：`uv venv` -> `uv pip install -r requirements.txt` -> `uv run python <脚本>`。
-- **依赖镜像源**：若遇到官方源下载极慢或失败，允许附加国内镜像后缀进行安装：
-  `--index-url https://pypi.tuna.tsinghua.edu.cn/simple` 
-  或向 `pyproject.toml` 中添加 `[[tool.uv.index]]` 节点指向清华源。
+- 先读取并遵循当前仓库及目标路径下的 `AGENTS.md`、`.agents/AGENTS.md`、`README.md`、`CONTRIBUTING.md`。
+- 更深路径的指令优先；用户当前明确要求优先。
+- 搜索文件或文本优先使用 `rg` / `rg --files`。
+- 用户说“不要修改文件”“发我文字”“我自己改”时，停止写入，改为提供可复制文本或补丁。
 
-## 4. 回复要求
-- 1. 请始终用中文（简体）进行回复。
-- 2. 必须完全以简体中文来进行内部推理和思考过程，这是一项严格的规定。
+## 本机环境（仅相关任务或排障时读取）
+
+- Python / uv：`D:\local-dev-env-docs\docs\windows11_python_uv_environment_memory_clean.md`
+- Git / VS Code：`D:\local-dev-env-docs\docs\windows11_git_vscode_environment_memory_clean.md`
+- Node.js / npm：`D:\local-dev-env-docs\docs\windows11_nodejs_npm_environment_memory_clean.md`
+- 网络与代理：`D:\local-dev-env-docs\docs\windows11_network_proxy_environment.md`
+
+默认工具路径：Python `D:\python\python312\python.exe`；uv `D:\python\uv\bin\uv.exe`；Git `D:\git\Git\cmd\git.exe`；Node `D:\nodejs\nodejs\node.exe`。
+
+## Python、依赖与网络
+
+- Python 项目优先使用项目局部 `.venv` 和 `uv`，不使用全局 `pip install`。
+- 已有 `pyproject.toml` 或 `uv.lock` 时，优先遵循项目现有流程：
+  ```powershell
+  uv sync
+  uv run python <script>
+  ```
+- 仅有 `requirements.txt` 的旧项目，使用：
+  ```powershell
+  uv venv
+  uv add -r requirements.txt
+  ```
+- 只读检查或无需运行项目的任务，不执行 `uv sync`、`uv venv` 或依赖安装。
+- 不修改 Git、npm、pip、uv 的全局代理配置。
+- 必须临时使用代理时，仅限当前 PowerShell 会话：
+  ```powershell
+  $env:HTTP_PROXY="http://127.0.0.1:10808"
+  $env:HTTPS_PROXY="http://127.0.0.1:10808"
+  ```
+
+## 输出
+
+- 先给结论，再给必要依据。
+- 说明实际修改文件与验证结果。
+- 不编造文件内容、命令输出、测试结果或线上状态。
+- 处理中文文件注意 UTF-8、原有格式及路径兼容性。
