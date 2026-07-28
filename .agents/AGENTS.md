@@ -16,6 +16,10 @@
 * **Node.js / npm**：
   * **Node.js**：`D:\nodejs\nodejs\node.exe` (v24.16.0)
   * **全局与缓存路径**：全局包目录 `D:\nodejs\npm-global`，缓存目录 `D:\nodejs\npm-cache`。
+* **Rust / Cargo / MSVC**：
+  * **工具链**：`D:\rust\cargo\bin\rustc.exe`，默认 `stable-x86_64-pc-windows-msvc`。
+  * **目录**：Cargo `D:\rust\cargo`，rustup `D:\rust\rustup`，项目 `D:\rust\projects`。
+  * **构建工具**：Visual Studio Build Tools 位于 `D:\vs\BuildTools`。
 
 ---
 
@@ -54,6 +58,6 @@
    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
    .\.agents\skills\windows_dev_env_audit_skill\scripts\audit_windows_dev_env.ps1 -ProjectRoot "D:\local-dev-env-docs" -DocsDir "D:\local-dev-env-docs\docs" -OutDir "D:\local-dev-env-docs\reports"
    ```
-3. **差异比对分析**：读取 `reports/windows_dev_env_audit_report.md` 与 `snapshot.json`，比对 `docs/` 下的 4 份记忆文档。
+3. **差异比对分析**：读取 `reports/windows_dev_env_audit_report.md` 与 `snapshot.json`，比对 `docs/` 下的 Python、Git、Node、Rust、网络等记忆文档。
 4. **增量增修文档**：仅更新产生**实效变更**（如软件升级、路径调整）的 Markdown 文档及核查时间戳；自动忽略当前节点、公网 IP、实时流量等动态扰动数据。
 5. **系统只读红线**：审计过程绝对禁止修改操作系统的 PATH、环境变量、软件安装目录或全局代理设置。

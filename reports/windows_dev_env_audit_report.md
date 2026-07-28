@@ -1,6 +1,6 @@
 ﻿# Windows 11 Local Development Environment Audit Report
 
-Generated at: 2026-07-27 09:53:23
+Generated at: 2026-07-28 10:52:29
 
 Project root: D:\local-dev-env-docs
 
@@ -15,6 +15,7 @@ Reports dir: D:\local-dev-env-docs\reports
 - python_uv: True - D:\local-dev-env-docs\docs\windows11_python_uv_environment_memory_clean.md
 - git_vscode: True - D:\local-dev-env-docs\docs\windows11_git_vscode_environment_memory_clean.md
 - node_npm: True - D:\local-dev-env-docs\docs\windows11_nodejs_npm_environment_memory_clean.md
+- rust: True - D:\local-dev-env-docs\docs\windows11_rust_environment_memory_clean.md
 - network_proxy: True - D:\local-dev-env-docs\docs\windows11_network_proxy_environment.md
 
 ## 2. Python / uv
@@ -29,7 +30,6 @@ Python 3.12.10
 
 ```text
 D:\python\python312\python.exe
-C:\Users\zsk\AppData\Local\Microsoft\WindowsApps\python.exe
 ```
 
 ### py312_version
@@ -121,6 +121,7 @@ git version 2.54.0.windows.1
 
 ```text
 D:\git\Git\cmd\git.exe
+C:\Users\zsk\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\git\cmd\git.exe
 ```
 
 ### git_config_global
@@ -251,7 +252,135 @@ null
 null
 ```
 
-## 5. Network / Proxy
+## 5. Rust / Cargo / MSVC
+
+### rustc_version
+
+```text
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+```
+
+### rustc_path
+
+```text
+D:\rust\cargo\bin\rustc.exe
+```
+
+### cargo_version
+
+```text
+cargo 1.97.1 (c980f4866 2026-06-30)
+```
+
+### cargo_path
+
+```text
+D:\rust\cargo\bin\cargo.exe
+```
+
+### rustup_version
+
+```text
+rustup 1.29.0 (28d1352db 2026-03-05)
+```
+
+### rustup_path
+
+```text
+D:\rust\cargo\bin\rustup.exe
+```
+
+### rustup_show
+
+```text
+Default host: x86_64-pc-windows-msvc
+rustup home:  D:\rust\rustup
+
+installed toolchains
+--------------------
+stable-x86_64-pc-windows-msvc (active, default)
+
+active toolchain
+----------------
+name: stable-x86_64-pc-windows-msvc
+active because: it's the default toolchain
+installed targets:
+  x86_64-pc-windows-msvc
+```
+
+### installed_components
+
+```text
+cargo-x86_64-pc-windows-msvc
+clippy-x86_64-pc-windows-msvc
+rust-analyzer-x86_64-pc-windows-msvc
+rust-docs-x86_64-pc-windows-msvc
+rust-src
+rust-std-x86_64-pc-windows-msvc
+rustc-x86_64-pc-windows-msvc
+rustfmt-x86_64-pc-windows-msvc
+```
+
+### installed_targets
+
+```text
+x86_64-pc-windows-msvc
+```
+
+### rustfmt_version
+
+```text
+rustfmt 1.9.0-stable (8bab26f4f6 2026-07-14)
+```
+
+### clippy_version
+
+```text
+clippy 0.1.97 (8bab26f4f6 2026-07-14)
+```
+
+### msvc_installation_path
+
+```text
+D:\vs\BuildTools
+```
+
+### msvc_installation_version
+
+```text
+18.8.12021.73
+```
+
+### windows_sdk_versions
+
+```text
+10.0.26100.0
+```
+
+### Rust env
+
+```text
+CARGO_HOME_process=D:\rust\cargo
+RUSTUP_HOME_process=D:\rust\rustup
+CARGO_HOME_user=
+RUSTUP_HOME_user=
+CARGO_HOME_machine=
+RUSTUP_HOME_machine=
+```
+
+### Rust paths
+
+```text
+rust_root=True
+cargo_home=True
+cargo_bin=True
+rustup_home=True
+projects=True
+visual_studio_build_tools=True
+vswhere=True
+```
+
+## 6. Network / Proxy
 
 ### install_dir
 
@@ -322,79 +451,40 @@ True
 ### processes
 
 ```text
-ProcessName    Id Path
------------    -- ----
-v2rayN      10120     
-xray         8140
+ProcessName   Id Path
+-----------   -- ----
+v2rayN      7432
+xray        8532
 ```
 
 ### system_proxy
 
 ```text
 ProxyEnable : 0
-ProxyServer : 127.0.0.1:10808
+ProxyServer :
 ```
 
 ### proxy environment variables
 
 ```text
-HTTP_PROXY_upper=
-HTTPS_PROXY_upper=
-http_proxy_lower=
-https_proxy_lower=
+HTTP_PROXY_upper=http://127.0.0.1:10808
+HTTPS_PROXY_upper=http://127.0.0.1:10808
+http_proxy_lower=http://127.0.0.1:10808
+https_proxy_lower=http://127.0.0.1:10808
 ```
 
-## 6. Connectivity
+## 7. Connectivity
 
-### github_ls_remote
+### skipped
 
 ```text
-9a0c4701dcd5725c4184599322b52933ff5005ca	HEAD
+Connectivity checks skipped by -SkipConnectivity.
 ```
 
-### npm_react_version
-
-```text
-19.2.8
-```
-
-### uv_python_list_head
-
-```text
-cpython-3.15.0b1-windows-x86_64-none                 <download available>
-cpython-3.15.0b1+freethreaded-windows-x86_64-none    <download available>
-cpython-3.14.5-windows-x86_64-none                   <download available>
-cpython-3.14.5+freethreaded-windows-x86_64-none      <download available>
-cpython-3.13.13-windows-x86_64-none                  <download available>
-cpython-3.13.13+freethreaded-windows-x86_64-none     <download available>
-cpython-3.12.13-windows-x86_64-none                  <download available>
-cpython-3.12.10-windows-x86_64-none                  D:\python\python312\python.exe
-cpython-3.11.15-windows-x86_64-none                  <download available>
-cpython-3.10.20-windows-x86_64-none                  <download available>
-```
-
-### pip_pandas_versions
-
-```text
-powershell : WARNING: pip index is currently an experimental command. It may be removed/changed in a future release wit
-hout prior warning.
-所在位置 D:\local-dev-env-docs\.agents\skills\windows_dev_env_audit_skill\scripts\audit_windows_dev_env.ps1:20 字符: 19
-+ ...   $output = powershell -NoProfile -ExecutionPolicy Bypass -Command $C ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (WARNING: pip in... prior warning.:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-pandas (3.0.5)
-Available versions: 3.0.5, 3.0.3, 3.0.2, 3.0.1, 3.0.0, 2.3.3, 2.3.2, 2.3.1, 2.3.0, 2.2.3, 2.2.2, 2.2.1, 2.2.0, 2.1.4, 2.1.3, 2.1.2, 2.1.1, 2.1.0, 2.0.3, 2.0.2, 2.0.1, 2.0.0, 1.5.3, 1.5.2, 1.5.1, 1.5.0, 1.4.4, 1.4.3, 1.4.2, 1.4.1, 1.4.0, 1.3.5, 1.3.4, 1.3.3, 1.3.2, 1.3.1, 1.3.0, 1.2.5, 1.2.4, 1.2.3, 1.2.2, 1.2.1, 1.2.0, 1.1.5, 1.1.4, 1.1.3, 1.1.2, 1.1.1, 1.1.0, 1.0.5, 1.0.4, 1.0.3, 1.0.2, 1.0.1, 1.0.0, 0.25.3, 0.25.2, 0.25.1, 0.25.0, 0.24.2, 0.24.1, 0.24.0, 0.23.4, 0.23.3, 0.23.2, 0.23.1, 0.23.0, 0.22.0, 0.21.1, 0.21.0, 0.20.3, 0.20.2, 0.20.1, 0.20.0, 0.19.2, 0.19.1, 0.19.0, 0.18.1, 0.18.0, 0.17.1, 0.17.0, 0.16.2, 0.16.1, 0.16.0, 0.15.2, 0.15.1, 0.15.0, 0.14.1, 0.14.0, 0.13.1, 0.13.0, 0.12.0, 0.11.0, 0.10.1, 0.10.0, 0.9.1, 0.9.0, 0.8.1, 0.8.0, 0.7.3, 0.7.2, 0.7.1, 0.7.0, 0.6.1, 0.6.0, 0.5.0, 0.4.3, 0.4.2, 0.4.1, 0.4.0, 0.3.0, 0.2, 0.1
-
-[notice] A new release of pip is available: 25.0.1 -> 26.1.2
-[notice] To update, run: python.exe -m pip install --upgrade pip
-```
-
-## 7. Manual Review Guidance
+## 8. Manual Review Guidance
 
 - Compare this report with the Markdown environment documents under docs.
-- Update a document only when version, executable path, environment variable, npm prefix/cache, uv directory, Git global config, or proxy strategy changed.
+- Update a document only when version, executable path, environment variable, npm prefix/cache, uv/Rust directory, Git global config, MSVC toolchain, or proxy strategy changed.
 - Do not update long-term documents for dynamic proxy node, public IP, traffic usage, active connections, or temporary proxy variables.
 - This script only generates reports. It does not modify system configuration.
 

@@ -1,6 +1,6 @@
 ﻿# Windows New Device Environment Bootstrap Report
 
-Generated at: 2026-05-27 17:43:31
+Generated at: 2026-07-28 10:52:29
 
 Project root: D:\local-dev-env-docs
 
@@ -15,19 +15,25 @@ Generated docs dir: D:\local-dev-env-docs\reports\new_device_env_bootstrap\gener
 ### os_caption
 
 ```text
-Microsoft Windows 11 专业版
+Windows 11 Pro
 ```
 
 ### os_version
 
 ```text
-10.0.26200
+25H2
 ```
 
 ### os_build
 
 ```text
-26200
+26200.8875
+```
+
+### os_discovery_note
+
+```text
+Win32_OperatingSystem was unavailable; used the read-only Windows CurrentVersion registry key.
 ```
 
 ### machine_name
@@ -51,13 +57,14 @@ C:\Users\zsk
 ### powershell_version
 
 ```text
-5.1.26100.8457
+5.1.26100.8875
 ```
 
 ### path_entries
 
 ```text
-C:\Users\zsk\.codex\tmp\arg0\codex-arg0A85Yt3
+C:\Users\zsk\.codex\tmp\arg0\codex-arg0BYkpp2
+C:\Users\zsk\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin\override
 D:\python\python312\Scripts\
 D:\python\python312\
 C:\WINDOWS\system32
@@ -68,6 +75,10 @@ C:\WINDOWS\System32\OpenSSH\
 E:\App\bandzip\here\Bandizip\
 D:\git\Git\cmd
 D:\nodejs\nodejs\
+C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR
+C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common
+D:\rust\cargo\bin
+C:\Users\zsk\.cargo\bin
 C:\Users\zsk\AppData\Local\Microsoft\WindowsApps
 D:\vscode\Microsoft VS Code\bin
 D:\python\uv\bin
@@ -75,18 +86,21 @@ D:\python\uv\tools-bin
 D:\python\uv\python-bin
 C:\Users\zsk\AppData\Roaming\npm
 D:\nodejs\npm-global
-C:\Users\zsk\AppData\Local\OpenAI\Codex\bin\ada252862d154cdd
-C:\Program Files\WindowsApps\OpenAI.Codex_26.519.11010.0_x64__2p2nqsd0c76g0\app\resources
+D:\vscode\Antigravity IDE\bin
+C:\Users\zsk\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin\fallback
+C:\Users\zsk\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\git\cmd
+C:\Users\zsk\AppData\Local\OpenAI\Codex\bin\3e42d49ad3e35a50
+C:\Program Files\WindowsApps\OpenAI.Codex_26.721.4979.0_x64__2p2nqsd0c76g0\app\resources
 ```
 
 ### drives
 
 ```text
-Name Root        Used         Free
----- ----        ----         ----
-C    C:\  78436159488 221167087616
-D    D:\  15170740224 299402055680
-E    E:\  68751990784 339295141888
+Name Root Used Free
+---- ---- ---- ----
+C    C:\     0
+D    D:\     0
+E    E:\     0
 ```
 
 ## 2. Project Directories
@@ -102,6 +116,13 @@ exists=True
 
 ```text
 path=D:\nodejs\projects
+exists=True
+```
+
+### rust_projects
+
+```text
+path=D:\rust\projects
 exists=True
 ```
 
@@ -126,8 +147,8 @@ exists=True
 ```text
 {
     "version":  "Python 3.12.10",
-    "where":  "D:\\python\\python312\\python.exe\r\nC:\\Users\\zsk\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe",
-    "command_sources":  "D:\\python\\python312\\python.exe\r\nC:\\Users\\zsk\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe",
+    "where":  "D:\\python\\python312\\python.exe",
+    "command_sources":  "D:\\python\\python312\\python.exe",
     "candidate_paths":  {
                             "D:\\python\\python312\\python.exe":  true,
                             "C:\\Python312\\python.exe":  false,
@@ -237,8 +258,8 @@ exists=True
 ```text
 {
     "version":  "git version 2.54.0.windows.1",
-    "where":  "D:\\git\\Git\\cmd\\git.exe",
-    "command_sources":  "D:\\git\\Git\\cmd\\git.exe",
+    "where":  "D:\\git\\Git\\cmd\\git.exe\r\nC:\\Users\\zsk\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\git\\cmd\\git.exe",
+    "command_sources":  "D:\\git\\Git\\cmd\\git.exe\r\nC:\\Users\\zsk\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\git\\cmd\\git.exe",
     "candidate_paths":  {
                             "D:\\git\\Git\\cmd\\git.exe":  true,
                             "D:\\git\\Git\\bin\\git.exe":  true,
@@ -250,7 +271,7 @@ exists=True
 ### git_config_global
 
 ```text
-"core.editor=\"D:\\vscode\\Microsoft VS Code\\bin\\code\" --wait\r\nuser.name=zskksz\r\nuser.email=m13263474893@gmail.com\r\ninit.defaultbranch=main\r\ncredential.helper=manager\r\nsafe.directory=D:/python/projects/Minimalist New Tab"
+"core.editor=\"D:\\vscode\\Microsoft VS Code\\bin\\code\" --wait\r\nuser.name=zskksz\r\nuser.email=m13263474893@gmail.com\r\ninit.defaultbranch=main\r\ncredential.helper=manager\r\nsafe.directory=D:/python/projects/Minimalist New Tab\r\nsafe.directory=D:/nodejs/projects/Minimalist New Tab\r\ncredential.http://git.tsintergy.com:8070.provider=gitlab"
 ```
 
 ### git_user_name
@@ -287,7 +308,7 @@ exists=True
 
 ```text
 {
-    "version":  "1.121.0\r\nf6cfa2ea2403534de03f069bdf160d06451ed282\r\nx64",
+    "version":  "1.129.0\r\n125df4672b8a6a34975303c6b0baa124e560a4f7\r\nx64",
     "where":  "D:\\vscode\\Microsoft VS Code\\bin\\code\r\nD:\\vscode\\Microsoft VS Code\\bin\\code.cmd",
     "command_sources":  "D:\\vscode\\Microsoft VS Code\\bin\\code.cmd\r\nD:\\vscode\\Microsoft VS Code\\bin\\code",
     "candidate_paths":  {
@@ -305,8 +326,8 @@ exists=True
 ```text
 {
     "version":  "v24.16.0",
-    "where":  "D:\\nodejs\\nodejs\\node.exe\r\nC:\\Program Files\\WindowsApps\\OpenAI.Codex_26.519.11010.0_x64__2p2nqsd0c76g0\\app\\resources\\node.exe",
-    "command_sources":  "D:\\nodejs\\nodejs\\node.exe\r\nC:\\Program Files\\WindowsApps\\OpenAI.Codex_26.519.11010.0_x64__2p2nqsd0c76g0\\app\\resources\\node.exe",
+    "where":  "D:\\nodejs\\nodejs\\node.exe",
+    "command_sources":  "D:\\nodejs\\nodejs\\node.exe",
     "candidate_paths":  {
                             "D:\\nodejs\\node.exe":  false,
                             "D:\\nodejs\\nodejs\\node.exe":  true,
@@ -381,44 +402,152 @@ exists=True
 "C:\\Users\\zsk\\.npmrc"
 ```
 
-## 6. Clash / Network
+## 6. Rust / Cargo / MSVC
+
+### rustc
+
+```text
+{
+    "version":  "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "where":  "D:\\rust\\cargo\\bin\\rustc.exe",
+    "command_sources":  "D:\\rust\\cargo\\bin\\rustc.exe",
+    "candidate_paths":  {
+                            "D:\\rust\\cargo\\bin\\rustc.exe":  true,
+                            "C:\\Users\\zsk\\.cargo\\bin\\rustc.exe":  false
+                        }
+}
+```
+
+### cargo
+
+```text
+{
+    "version":  "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "where":  "D:\\rust\\cargo\\bin\\cargo.exe",
+    "command_sources":  "D:\\rust\\cargo\\bin\\cargo.exe",
+    "candidate_paths":  {
+                            "D:\\rust\\cargo\\bin\\cargo.exe":  true,
+                            "C:\\Users\\zsk\\.cargo\\bin\\cargo.exe":  false
+                        }
+}
+```
+
+### rustup
+
+```text
+{
+    "version":  "rustup 1.29.0 (28d1352db 2026-03-05)",
+    "where":  "D:\\rust\\cargo\\bin\\rustup.exe",
+    "command_sources":  "D:\\rust\\cargo\\bin\\rustup.exe",
+    "candidate_paths":  {
+                            "D:\\rust\\cargo\\bin\\rustup.exe":  true,
+                            "C:\\Users\\zsk\\.cargo\\bin\\rustup.exe":  false
+                        }
+}
+```
+
+### rustup_show
+
+```text
+"Default host: x86_64-pc-windows-msvc\r\nrustup home:  D:\\rust\\rustup\r\n\r\ninstalled toolchains\r\n--------------------\r\nstable-x86_64-pc-windows-msvc (active, default)\r\n\r\nactive toolchain\r\n----------------\r\nname: stable-x86_64-pc-windows-msvc\r\nactive because: it\u0027s the default toolchain\r\ninstalled targets:\r\n  x86_64-pc-windows-msvc"
+```
+
+### installed_components
+
+```text
+"cargo-x86_64-pc-windows-msvc\r\nclippy-x86_64-pc-windows-msvc\r\nrust-analyzer-x86_64-pc-windows-msvc\r\nrust-docs-x86_64-pc-windows-msvc\r\nrust-src\r\nrust-std-x86_64-pc-windows-msvc\r\nrustc-x86_64-pc-windows-msvc\r\nrustfmt-x86_64-pc-windows-msvc"
+```
+
+### installed_targets
+
+```text
+"x86_64-pc-windows-msvc"
+```
+
+### env
+
+```text
+{
+    "CARGO_HOME_process":  "D:\\rust\\cargo",
+    "RUSTUP_HOME_process":  "D:\\rust\\rustup",
+    "CARGO_HOME_user":  null,
+    "RUSTUP_HOME_user":  null,
+    "CARGO_HOME_machine":  null,
+    "RUSTUP_HOME_machine":  null
+}
+```
+
+### msvc_installation_path
+
+```text
+"D:\\vs\\BuildTools"
+```
+
+### msvc_installation_version
+
+```text
+"18.8.12021.73"
+```
+
+### windows_sdk_versions
+
+```text
+"10.0.26100.0"
+```
+
+## 7. Network / Proxy
 
 ### common_paths
 
 ```text
 {
-    "E:\\App\\clash\\Clash Verge\\clash-verge.exe":  true,
-    "E:\\App\\clash\\Clash Verge\\verge-mihomo.exe":  true,
-    "E:\\App\\clash\\Clash Verge\\verge-mihomo-alpha.exe":  true,
-    "C:\\Users\\zsk\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev":  true,
-    "C:\\Users\\zsk\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\logs":  true
+    "v2rayn_exe_exists":  {
+                              "path":  "E:\\App\\clash\\v2rayN-windows-64\\v2rayN.exe",
+                              "exists":  true
+                          },
+    "xray_exe_exists":  {
+                            "path":  "E:\\App\\clash\\v2rayN-windows-64\\bin\\xray.exe",
+                            "exists":  false
+                        },
+    "mihomo_exe_exists":  {
+                              "path":  "E:\\App\\clash\\v2rayN-windows-64\\bin\\mihomo.exe",
+                              "exists":  false
+                          },
+    "config_dir":  {
+                       "path":  "E:\\App\\clash\\v2rayN-windows-64\\guiConfigs",
+                       "exists":  true
+                   },
+    "logs_dir":  {
+                     "path":  "E:\\App\\clash\\v2rayN-windows-64\\guiLogs",
+                     "exists":  true
+                 }
 }
 ```
 
 ### processes
 
 ```text
-"ProcessName            Id Path                                    \r\n-----------            -- ----                                    \r\nclash-verge         11552 E:\\App\\clash\\Clash Verge\\clash-verge.exe\r\nclash-verge-service  7100                                         \r\nverge-mihomo        14612"
+"ProcessName   Id Path\r\n-----------   -- ----\r\nv2rayN      7432     \r\nxray        8532"
 ```
 
-### port_7897
+### port_10808
 
 ```text
-"LocalAddress LocalPort  State OwningProcess\r\n------------ ---------  ----- -------------\r\n127.0.0.1         7897 Listen         14612"
+""
 ```
 
 ### env_proxy
 
 ```text
 {
-    "HTTP_PROXY_upper":  null,
-    "HTTPS_PROXY_upper":  null,
-    "http_proxy_lower":  null,
-    "https_proxy_lower":  null
+    "HTTP_PROXY_upper":  "http://127.0.0.1:10808",
+    "HTTPS_PROXY_upper":  "http://127.0.0.1:10808",
+    "http_proxy_lower":  "http://127.0.0.1:10808",
+    "https_proxy_lower":  "http://127.0.0.1:10808"
 }
 ```
 
-## 7. Connectivity
+## 8. Connectivity
 
 ### skipped
 
@@ -426,7 +555,7 @@ exists=True
 Connectivity checks skipped by -SkipConnectivity.
 ```
 
-## 8. Review Guidance
+## 9. Review Guidance
 
 - Generated docs are drafts. Review them before copying to docs.
 - Keep stable paths, versions, package manager directories, and project conventions.

@@ -20,9 +20,10 @@
 - Python / uv：`D:\local-dev-env-docs\docs\windows11_python_uv_environment_memory_clean.md`
 - Git / VS Code：`D:\local-dev-env-docs\docs\windows11_git_vscode_environment_memory_clean.md`
 - Node.js / npm：`D:\local-dev-env-docs\docs\windows11_nodejs_npm_environment_memory_clean.md`
+- Rust / Cargo / MSVC：`D:\local-dev-env-docs\docs\windows11_rust_environment_memory_clean.md`
 - 网络与代理：`D:\local-dev-env-docs\docs\windows11_network_proxy_environment.md`
 
-默认工具路径：Python `D:\python\python312\python.exe`；uv `D:\python\uv\bin\uv.exe`；Git `D:\git\Git\cmd\git.exe`；Node `D:\nodejs\nodejs\node.exe`。
+默认工具路径：Python `D:\python\python312\python.exe`；uv `D:\python\uv\bin\uv.exe`；Git `D:\git\Git\cmd\git.exe`；Node `D:\nodejs\nodejs\node.exe`；Rust/Cargo `D:\rust\cargo\bin`。
 
 ## Python、依赖与网络
 
@@ -38,7 +39,8 @@
   uv add -r requirements.txt
   ```
 - 只读检查或无需运行项目的任务，不执行 `uv sync`、`uv venv` 或依赖安装。
-- 不修改 Git、npm、pip、uv 的全局代理配置。
+- Rust 项目优先放在 `D:\rust\projects`，使用 rustup 管理 `stable-x86_64-pc-windows-msvc` 工具链；审计时不修改 `CARGO_HOME`、`RUSTUP_HOME`、PATH 或 Cargo 镜像。
+- 不修改 Git、npm、pip、uv、Cargo 的全局代理配置。
 - 必须临时使用代理时，仅限当前 PowerShell 会话：
   ```powershell
   $env:HTTP_PROXY="http://127.0.0.1:10808"

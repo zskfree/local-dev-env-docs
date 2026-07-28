@@ -1,5 +1,5 @@
 ﻿{
-    "timestamp":  "2026-05-27 17:43:31",
+    "timestamp":  "2026-07-28 10:52:29",
     "project_root":  "D:\\local-dev-env-docs",
     "docs_dir":  "D:\\local-dev-env-docs\\docs",
     "out_dir":  "D:\\local-dev-env-docs\\reports",
@@ -8,15 +8,16 @@
     "project_root_exists":  true,
     "docs_dir_exists":  true,
     "system":  {
-                   "os_caption":  "Microsoft Windows 11 专业版",
-                   "os_version":  "10.0.26200",
-                   "os_build":  "26200",
+                   "os_caption":  "Windows 11 Pro",
+                   "os_version":  "25H2",
+                   "os_build":  "26200.8875",
+                   "os_discovery_note":  "Win32_OperatingSystem was unavailable; used the read-only Windows CurrentVersion registry key.",
                    "machine_name":  "ZSKKSZ",
                    "user_name":  "zsk",
                    "user_profile":  "C:\\Users\\zsk",
-                   "powershell_version":  "5.1.26100.8457",
-                   "path_entries":  "C:\\Users\\zsk\\.codex\\tmp\\arg0\\codex-arg0A85Yt3\nD:\\python\\python312\\Scripts\\\nD:\\python\\python312\\\nC:\\WINDOWS\\system32\nC:\\WINDOWS\nC:\\WINDOWS\\System32\\Wbem\nC:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\\nC:\\WINDOWS\\System32\\OpenSSH\\\nE:\\App\\bandzip\\here\\Bandizip\\\nD:\\git\\Git\\cmd\nD:\\nodejs\\nodejs\\\nC:\\Users\\zsk\\AppData\\Local\\Microsoft\\WindowsApps\nD:\\vscode\\Microsoft VS Code\\bin\nD:\\python\\uv\\bin\nD:\\python\\uv\\tools-bin\nD:\\python\\uv\\python-bin\nC:\\Users\\zsk\\AppData\\Roaming\\npm\nD:\\nodejs\\npm-global\nC:\\Users\\zsk\\AppData\\Local\\OpenAI\\Codex\\bin\\ada252862d154cdd\nC:\\Program Files\\WindowsApps\\OpenAI.Codex_26.519.11010.0_x64__2p2nqsd0c76g0\\app\\resources",
-                   "drives":  "Name Root        Used         Free\r\n---- ----        ----         ----\r\nC    C:\\  78436159488 221167087616\r\nD    D:\\  15170740224 299402055680\r\nE    E:\\  68751990784 339295141888"
+                   "powershell_version":  "5.1.26100.8875",
+                   "path_entries":  "C:\\Users\\zsk\\.codex\\tmp\\arg0\\codex-arg0BYkpp2\nC:\\Users\\zsk\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\bin\\override\nD:\\python\\python312\\Scripts\\\nD:\\python\\python312\\\nC:\\WINDOWS\\system32\nC:\\WINDOWS\nC:\\WINDOWS\\System32\\Wbem\nC:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\\nC:\\WINDOWS\\System32\\OpenSSH\\\nE:\\App\\bandzip\\here\\Bandizip\\\nD:\\git\\Git\\cmd\nD:\\nodejs\\nodejs\\\nC:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR\nC:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common\nD:\\rust\\cargo\\bin\nC:\\Users\\zsk\\.cargo\\bin\nC:\\Users\\zsk\\AppData\\Local\\Microsoft\\WindowsApps\nD:\\vscode\\Microsoft VS Code\\bin\nD:\\python\\uv\\bin\nD:\\python\\uv\\tools-bin\nD:\\python\\uv\\python-bin\nC:\\Users\\zsk\\AppData\\Roaming\\npm\nD:\\nodejs\\npm-global\nD:\\vscode\\Antigravity IDE\\bin\nC:\\Users\\zsk\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\bin\\fallback\nC:\\Users\\zsk\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\git\\cmd\nC:\\Users\\zsk\\AppData\\Local\\OpenAI\\Codex\\bin\\3e42d49ad3e35a50\nC:\\Program Files\\WindowsApps\\OpenAI.Codex_26.721.4979.0_x64__2p2nqsd0c76g0\\app\\resources",
+                   "drives":  "Name Root Used Free\r\n---- ---- ---- ----\r\nC    C:\\     0     \r\nD    D:\\     0     \r\nE    E:\\     0"
                },
     "directories":  {
                         "python_projects":  {
@@ -25,6 +26,10 @@
                                             },
                         "node_projects":  {
                                               "path":  "D:\\nodejs\\projects",
+                                              "exists":  true
+                                          },
+                        "rust_projects":  {
+                                              "path":  "D:\\rust\\projects",
                                               "exists":  true
                                           },
                         "docs":  {
@@ -39,8 +44,8 @@
     "python_uv":  {
                       "python":  {
                                      "version":  "Python 3.12.10",
-                                     "where":  "D:\\python\\python312\\python.exe\r\nC:\\Users\\zsk\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe",
-                                     "command_sources":  "D:\\python\\python312\\python.exe\r\nC:\\Users\\zsk\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe",
+                                     "where":  "D:\\python\\python312\\python.exe",
+                                     "command_sources":  "D:\\python\\python312\\python.exe",
                                      "candidate_paths":  {
                                                              "D:\\python\\python312\\python.exe":  true,
                                                              "C:\\Python312\\python.exe":  false,
@@ -85,22 +90,22 @@
     "git_vscode":  {
                        "git":  {
                                    "version":  "git version 2.54.0.windows.1",
-                                   "where":  "D:\\git\\Git\\cmd\\git.exe",
-                                   "command_sources":  "D:\\git\\Git\\cmd\\git.exe",
+                                   "where":  "D:\\git\\Git\\cmd\\git.exe\r\nC:\\Users\\zsk\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\git\\cmd\\git.exe",
+                                   "command_sources":  "D:\\git\\Git\\cmd\\git.exe\r\nC:\\Users\\zsk\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\git\\cmd\\git.exe",
                                    "candidate_paths":  {
                                                            "D:\\git\\Git\\cmd\\git.exe":  true,
                                                            "D:\\git\\Git\\bin\\git.exe":  true,
                                                            "C:\\Program Files\\Git\\cmd\\git.exe":  false
                                                        }
                                },
-                       "git_config_global":  "core.editor=\"D:\\vscode\\Microsoft VS Code\\bin\\code\" --wait\r\nuser.name=zskksz\r\nuser.email=m13263474893@gmail.com\r\ninit.defaultbranch=main\r\ncredential.helper=manager\r\nsafe.directory=D:/python/projects/Minimalist New Tab",
+                       "git_config_global":  "core.editor=\"D:\\vscode\\Microsoft VS Code\\bin\\code\" --wait\r\nuser.name=zskksz\r\nuser.email=m13263474893@gmail.com\r\ninit.defaultbranch=main\r\ncredential.helper=manager\r\nsafe.directory=D:/python/projects/Minimalist New Tab\r\nsafe.directory=D:/nodejs/projects/Minimalist New Tab\r\ncredential.http://git.tsintergy.com:8070.provider=gitlab",
                        "git_user_name":  "zskksz",
                        "git_user_email":  "m13263474893@gmail.com",
                        "git_default_branch":  "main",
                        "git_credential_helper":  "manager",
                        "git_core_editor":  "\"D:\\vscode\\Microsoft VS Code\\bin\\code\" --wait",
                        "code":  {
-                                    "version":  "1.121.0\r\nf6cfa2ea2403534de03f069bdf160d06451ed282\r\nx64",
+                                    "version":  "1.129.0\r\n125df4672b8a6a34975303c6b0baa124e560a4f7\r\nx64",
                                     "where":  "D:\\vscode\\Microsoft VS Code\\bin\\code\r\nD:\\vscode\\Microsoft VS Code\\bin\\code.cmd",
                                     "command_sources":  "D:\\vscode\\Microsoft VS Code\\bin\\code.cmd\r\nD:\\vscode\\Microsoft VS Code\\bin\\code",
                                     "candidate_paths":  {
@@ -113,8 +118,8 @@
     "node_npm":  {
                      "node":  {
                                   "version":  "v24.16.0",
-                                  "where":  "D:\\nodejs\\nodejs\\node.exe\r\nC:\\Program Files\\WindowsApps\\OpenAI.Codex_26.519.11010.0_x64__2p2nqsd0c76g0\\app\\resources\\node.exe",
-                                  "command_sources":  "D:\\nodejs\\nodejs\\node.exe\r\nC:\\Program Files\\WindowsApps\\OpenAI.Codex_26.519.11010.0_x64__2p2nqsd0c76g0\\app\\resources\\node.exe",
+                                  "where":  "D:\\nodejs\\nodejs\\node.exe",
+                                  "command_sources":  "D:\\nodejs\\nodejs\\node.exe",
                                   "candidate_paths":  {
                                                           "D:\\nodejs\\node.exe":  false,
                                                           "D:\\nodejs\\nodejs\\node.exe":  true,
@@ -148,21 +153,79 @@
                      "npm_https_proxy":  "null",
                      "npm_userconfig":  "C:\\Users\\zsk\\.npmrc"
                  },
+    "rust":  {
+                 "rustc":  {
+                               "version":  "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+                               "where":  "D:\\rust\\cargo\\bin\\rustc.exe",
+                               "command_sources":  "D:\\rust\\cargo\\bin\\rustc.exe",
+                               "candidate_paths":  {
+                                                       "D:\\rust\\cargo\\bin\\rustc.exe":  true,
+                                                       "C:\\Users\\zsk\\.cargo\\bin\\rustc.exe":  false
+                                                   }
+                           },
+                 "cargo":  {
+                               "version":  "cargo 1.97.1 (c980f4866 2026-06-30)",
+                               "where":  "D:\\rust\\cargo\\bin\\cargo.exe",
+                               "command_sources":  "D:\\rust\\cargo\\bin\\cargo.exe",
+                               "candidate_paths":  {
+                                                       "D:\\rust\\cargo\\bin\\cargo.exe":  true,
+                                                       "C:\\Users\\zsk\\.cargo\\bin\\cargo.exe":  false
+                                                   }
+                           },
+                 "rustup":  {
+                                "version":  "rustup 1.29.0 (28d1352db 2026-03-05)",
+                                "where":  "D:\\rust\\cargo\\bin\\rustup.exe",
+                                "command_sources":  "D:\\rust\\cargo\\bin\\rustup.exe",
+                                "candidate_paths":  {
+                                                        "D:\\rust\\cargo\\bin\\rustup.exe":  true,
+                                                        "C:\\Users\\zsk\\.cargo\\bin\\rustup.exe":  false
+                                                    }
+                            },
+                 "rustup_show":  "Default host: x86_64-pc-windows-msvc\r\nrustup home:  D:\\rust\\rustup\r\n\r\ninstalled toolchains\r\n--------------------\r\nstable-x86_64-pc-windows-msvc (active, default)\r\n\r\nactive toolchain\r\n----------------\r\nname: stable-x86_64-pc-windows-msvc\r\nactive because: it\u0027s the default toolchain\r\ninstalled targets:\r\n  x86_64-pc-windows-msvc",
+                 "installed_components":  "cargo-x86_64-pc-windows-msvc\r\nclippy-x86_64-pc-windows-msvc\r\nrust-analyzer-x86_64-pc-windows-msvc\r\nrust-docs-x86_64-pc-windows-msvc\r\nrust-src\r\nrust-std-x86_64-pc-windows-msvc\r\nrustc-x86_64-pc-windows-msvc\r\nrustfmt-x86_64-pc-windows-msvc",
+                 "installed_targets":  "x86_64-pc-windows-msvc",
+                 "env":  {
+                             "CARGO_HOME_process":  "D:\\rust\\cargo",
+                             "RUSTUP_HOME_process":  "D:\\rust\\rustup",
+                             "CARGO_HOME_user":  null,
+                             "RUSTUP_HOME_user":  null,
+                             "CARGO_HOME_machine":  null,
+                             "RUSTUP_HOME_machine":  null
+                         },
+                 "msvc_installation_path":  "D:\\vs\\BuildTools",
+                 "msvc_installation_version":  "18.8.12021.73",
+                 "windows_sdk_versions":  "10.0.26100.0"
+             },
     "network_proxy":  {
                           "common_paths":  {
-                                               "E:\\App\\clash\\Clash Verge\\clash-verge.exe":  true,
-                                               "E:\\App\\clash\\Clash Verge\\verge-mihomo.exe":  true,
-                                               "E:\\App\\clash\\Clash Verge\\verge-mihomo-alpha.exe":  true,
-                                               "C:\\Users\\zsk\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev":  true,
-                                               "C:\\Users\\zsk\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\logs":  true
+                                               "v2rayn_exe_exists":  {
+                                                                         "path":  "E:\\App\\clash\\v2rayN-windows-64\\v2rayN.exe",
+                                                                         "exists":  true
+                                                                     },
+                                               "xray_exe_exists":  {
+                                                                       "path":  "E:\\App\\clash\\v2rayN-windows-64\\bin\\xray.exe",
+                                                                       "exists":  false
+                                                                   },
+                                               "mihomo_exe_exists":  {
+                                                                         "path":  "E:\\App\\clash\\v2rayN-windows-64\\bin\\mihomo.exe",
+                                                                         "exists":  false
+                                                                     },
+                                               "config_dir":  {
+                                                                  "path":  "E:\\App\\clash\\v2rayN-windows-64\\guiConfigs",
+                                                                  "exists":  true
+                                                              },
+                                               "logs_dir":  {
+                                                                "path":  "E:\\App\\clash\\v2rayN-windows-64\\guiLogs",
+                                                                "exists":  true
+                                                            }
                                            },
-                          "processes":  "ProcessName            Id Path                                    \r\n-----------            -- ----                                    \r\nclash-verge         11552 E:\\App\\clash\\Clash Verge\\clash-verge.exe\r\nclash-verge-service  7100                                         \r\nverge-mihomo        14612",
-                          "port_7897":  "LocalAddress LocalPort  State OwningProcess\r\n------------ ---------  ----- -------------\r\n127.0.0.1         7897 Listen         14612",
+                          "processes":  "ProcessName   Id Path\r\n-----------   -- ----\r\nv2rayN      7432     \r\nxray        8532",
+                          "port_10808":  "",
                           "env_proxy":  {
-                                            "HTTP_PROXY_upper":  null,
-                                            "HTTPS_PROXY_upper":  null,
-                                            "http_proxy_lower":  null,
-                                            "https_proxy_lower":  null
+                                            "HTTP_PROXY_upper":  "http://127.0.0.1:10808",
+                                            "HTTPS_PROXY_upper":  "http://127.0.0.1:10808",
+                                            "http_proxy_lower":  "http://127.0.0.1:10808",
+                                            "https_proxy_lower":  "http://127.0.0.1:10808"
                                         }
                       },
     "connectivity":  {

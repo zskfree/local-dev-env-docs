@@ -1,6 +1,6 @@
 ---
 name: windows-new-device-env-bootstrap
-description: 用于在一台全新或未建立文档的 Windows 11 开发设备上自动侦测 Python/uv、Git/VS Code、Node/npm 及网络代理配置，并在不改动系统的前提下生成初始环境记忆 Markdown 草稿文档。
+description: 用于在一台全新或未建立文档的 Windows 11 开发设备上自动侦测 Python/uv、Git/VS Code、Node/npm、Rust/Cargo/MSVC 及网络代理配置，并在不改动系统的前提下生成初始环境记忆 Markdown 草稿文档。
 ---
 
 # Windows 新设备环境初始化引导技能 (Windows New Device Environment Bootstrap Skill)
@@ -43,7 +43,7 @@ D:\local-dev-env-docs\reports\new_device_env_bootstrap\generated_docs
 当用户提出以下需求时触发本技能：
 - 为新 Windows 设备建立开发环境记忆文档
 - 在一台未记录的机器上自动侦测本地开发环境配置
-- 生成 Python/uv、Git/VS Code、Node/npm 或网络代理的初始基线文档
+- 生成 Python/uv、Git/VS Code、Node/npm、Rust/Cargo/MSVC 或网络代理的初始基线文档
 - 为未来的无损审计提供初始 Baseline 记忆文档
 - Bootstrap 初始化本地开发环境文档
 
@@ -99,6 +99,7 @@ reports\new_device_env_bootstrap\windows_new_device_env_bootstrap_snapshot.json
 reports\new_device_env_bootstrap\generated_docs\windows11_python_uv_environment_memory_clean.md
 reports\new_device_env_bootstrap\generated_docs\windows11_git_vscode_environment_memory_clean.md
 reports\new_device_env_bootstrap\generated_docs\windows11_nodejs_npm_environment_memory_clean.md
+reports\new_device_env_bootstrap\generated_docs\windows11_rust_environment_memory_clean.md
 reports\new_device_env_bootstrap\generated_docs\windows11_network_proxy_environment.md
 ```
 
@@ -110,6 +111,7 @@ reports\new_device_env_bootstrap\generated_docs\windows11_network_proxy_environm
 - 可执行文件路径
 - 已安装的版本号
 - 包管理器目录 (npm prefix/cache, uv cache/python/tools)
+- Rust 工具链、组件、目标平台、MSVC Build Tools 与 Windows SDK
 - PATH 中与开发工具有关的条目
 - 项目约定放置目录
 - Git 全局身份配置与凭据助手设置
@@ -163,22 +165,24 @@ reports\new_device_env_bootstrap\generated_docs\windows11_network_proxy_environm
 - VS Code CLI 命令
 - Node.js、npm、npx
 - npm 的 prefix, cache, registry, proxy, https-proxy
+- Rust、Cargo、rustup、已安装组件与目标平台
+- CARGO_HOME、RUSTUP_HOME、MSVC Build Tools 与 Windows SDK
 - v2rayN 常用安装路径、配置文件与日志路径
 - v2rayN / xray / mihomo / sing-box 相关进程
 - 系统代理与代理环境变量
-- 可选的 GitHub、npm、uv、pip 线上连通性测试
+- 可选的 GitHub、npm、uv、pip、crates.io 线上连通性测试
 ```
 
 ## 安全红线
 
 初始化引导过程中**绝对禁止**进行以下操作：
 ```text
-- 安装或重装 Python, uv, Git, Node.js, VS Code 或 v2rayN
+- 安装或重装 Python、uv、Git、Node.js、VS Code、Rust、Visual Studio Build Tools 或 v2rayN
 - 自动修改系统 PATH
 - 自动修改环境变量
 - 自动修改 npm prefix / cache
 - 自动修改 uv 目录
-- 自动写入 Git/npm/pip/uv 全局代理
+- 自动写入 Git/npm/pip/uv/Cargo 全局代理或镜像
 - 删除任何项目文件夹
 - 运行破坏性清理指令
 - 未经许可擅自覆盖 docs/ 下的现有文件

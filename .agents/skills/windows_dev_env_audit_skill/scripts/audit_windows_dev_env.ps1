@@ -45,7 +45,8 @@ function Add-Section {
     if ($null -eq $Value -or [string]::IsNullOrWhiteSpace([string]$Value)) {
         $Lines.Add("<empty>")
     } else {
-        $Lines.Add([string]$Value)
+        $cleanValue = ((([string]$Value).Replace("`r", "") -split "`n") | ForEach-Object { $_.TrimEnd() }) -join "`n"
+        $Lines.Add($cleanValue)
     }
     $Lines.Add('```')
     $Lines.Add("")
@@ -66,11 +67,13 @@ $snapshot = [ordered]@{
         python_uv = Join-Path $DocsDir "windows11_python_uv_environment_memory_clean.md"
         git_vscode = Join-Path $DocsDir "windows11_git_vscode_environment_memory_clean.md"
         node_npm = Join-Path $DocsDir "windows11_nodejs_npm_environment_memory_clean.md"
+        rust = Join-Path $DocsDir "windows11_rust_environment_memory_clean.md"
         network_proxy = Join-Path $DocsDir "windows11_network_proxy_environment.md"
     }
     python_uv = [ordered]@{}
     git_vscode = [ordered]@{}
     node_npm = [ordered]@{}
+    rust = [ordered]@{}
     network_proxy = [ordered]@{}
     connectivity = [ordered]@{}
 }
@@ -131,6 +134,39 @@ $snapshot.node_npm.npm_registry = Run-Cmd 'npm config get registry'
 $snapshot.node_npm.npm_proxy = Run-Cmd 'npm config get proxy'
 $snapshot.node_npm.npm_https_proxy = Run-Cmd 'npm config get https-proxy'
 
+# Rust / Cargo / MSVC
+$snapshot.rust.rustc_version = Run-Cmd 'rustc --version'
+$snapshot.rust.rustc_path = Run-Cmd 'where.exe rustc'
+$snapshot.rust.cargo_version = Run-Cmd 'cargo --version'
+$snapshot.rust.cargo_path = Run-Cmd 'where.exe cargo'
+$snapshot.rust.rustup_version = Run-Cmd 'rustup --version 2>$null'
+$snapshot.rust.rustup_path = Run-Cmd 'where.exe rustup'
+$snapshot.rust.rustup_show = Run-Cmd 'rustup show'
+$snapshot.rust.installed_components = Run-Cmd 'rustup component list --installed'
+$snapshot.rust.installed_targets = Run-Cmd 'rustup target list --installed'
+$snapshot.rust.rustfmt_version = Run-Cmd 'cargo fmt --version'
+$snapshot.rust.clippy_version = Run-Cmd 'cargo clippy --version'
+$snapshot.rust.env = [ordered]@{
+    CARGO_HOME_process = $env:CARGO_HOME
+    RUSTUP_HOME_process = $env:RUSTUP_HOME
+    CARGO_HOME_user = [Environment]::GetEnvironmentVariable("CARGO_HOME", "User")
+    RUSTUP_HOME_user = [Environment]::GetEnvironmentVariable("RUSTUP_HOME", "User")
+    CARGO_HOME_machine = [Environment]::GetEnvironmentVariable("CARGO_HOME", "Machine")
+    RUSTUP_HOME_machine = [Environment]::GetEnvironmentVariable("RUSTUP_HOME", "Machine")
+}
+$snapshot.rust.paths = [ordered]@{
+    rust_root = Get-PathExists "D:\rust"
+    cargo_home = Get-PathExists "D:\rust\cargo"
+    cargo_bin = Get-PathExists "D:\rust\cargo\bin"
+    rustup_home = Get-PathExists "D:\rust\rustup"
+    projects = Get-PathExists "D:\rust\projects"
+    visual_studio_build_tools = Get-PathExists "D:\vs\BuildTools"
+    vswhere = Get-PathExists "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe"
+}
+$snapshot.rust.msvc_installation_path = Run-Cmd '& ''C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'' -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath'
+$snapshot.rust.msvc_installation_version = Run-Cmd '& ''C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'' -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationVersion'
+$snapshot.rust.windows_sdk_versions = Run-Cmd 'Get-ChildItem -LiteralPath ''C:\Program Files (x86)\Windows Kits\10\Lib'' -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name | Sort-Object'
+
 # Network / Proxy (v2rayN)
 $snapshot.network_proxy.install_dir = "E:\App\clash\v2rayN-windows-64"
 $snapshot.network_proxy.gui_config = "E:\App\clash\v2rayN-windows-64\guiConfigs\guiNConfig.json"
@@ -160,6 +196,7 @@ if ($SkipConnectivity) {
     $snapshot.connectivity.npm_react_version = Run-Cmd 'npm view react version'
     $snapshot.connectivity.uv_python_list_head = Run-Cmd 'uv python list | Select-Object -First 10'
     $snapshot.connectivity.pip_pandas_versions = Run-Cmd 'python -m pip index versions pandas | Select-Object -First 10'
+    $snapshot.connectivity.cargo_crates_io = Run-Cmd 'cargo search serde --limit 1'
 }
 
 $jsonPath = Join-Path $OutDir "windows_dev_env_audit_snapshot.json"
@@ -217,7 +254,25 @@ foreach ($k in @($snapshot.node_npm.Keys)) {
     Add-Section -Lines $md -Title $k -Value $snapshot.node_npm[$k]
 }
 
-$md.Add("## 5. Network / Proxy")
+$md.Add("## 5. Rust / Cargo / MSVC")
+$md.Add("")
+foreach ($k in @($snapshot.rust.Keys)) {
+    if ($k -notin @("env", "paths")) {
+        Add-Section -Lines $md -Title $k -Value $snapshot.rust[$k]
+    }
+}
+foreach ($group in @("env", "paths")) {
+    $md.Add("### Rust $group")
+    $md.Add("")
+    $md.Add('```text')
+    foreach ($k in @($snapshot.rust[$group].Keys)) {
+        $md.Add("$k=$($snapshot.rust[$group][$k])")
+    }
+    $md.Add('```')
+    $md.Add("")
+}
+
+$md.Add("## 6. Network / Proxy")
 $md.Add("")
 foreach ($k in @($snapshot.network_proxy.Keys)) {
     if ($k -ne "env_proxy") {
@@ -233,16 +288,16 @@ foreach ($k in @($snapshot.network_proxy.env_proxy.Keys)) {
 $md.Add('```')
 $md.Add("")
 
-$md.Add("## 6. Connectivity")
+$md.Add("## 7. Connectivity")
 $md.Add("")
 foreach ($k in @($snapshot.connectivity.Keys)) {
     Add-Section -Lines $md -Title $k -Value $snapshot.connectivity[$k]
 }
 
-$md.Add("## 7. Manual Review Guidance")
+$md.Add("## 8. Manual Review Guidance")
 $md.Add("")
 $md.Add("- Compare this report with the Markdown environment documents under `docs`.")
-$md.Add("- Update a document only when version, executable path, environment variable, npm prefix/cache, uv directory, Git global config, or proxy strategy changed.")
+$md.Add("- Update a document only when version, executable path, environment variable, npm prefix/cache, uv/Rust directory, Git global config, MSVC toolchain, or proxy strategy changed.")
 $md.Add("- Do not update long-term documents for dynamic proxy node, public IP, traffic usage, active connections, or temporary proxy variables.")
 $md.Add("- This script only generates reports. It does not modify system configuration.")
 $md.Add("")

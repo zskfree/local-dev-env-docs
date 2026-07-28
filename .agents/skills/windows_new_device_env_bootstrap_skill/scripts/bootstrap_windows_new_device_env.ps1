@@ -74,7 +74,8 @@ function Add-Section {
             $Lines.Add("$k=$($Value[$k])")
         }
     } else {
-        $Lines.Add([string]$Value)
+        $cleanValue = ((([string]$Value).Replace("`r", "") -split "`n") | ForEach-Object { $_.TrimEnd() }) -join "`n"
+        $Lines.Add($cleanValue)
     }
     $Lines.Add('```')
     $Lines.Add("")
@@ -89,7 +90,7 @@ function Add-KeyValue {
     if ($null -eq $Value -or [string]::IsNullOrWhiteSpace([string]$Value)) {
         $Lines.Add("- ${Key}: <empty>")
     } else {
-        $text = ([string]$Value).Replace("`r", "").Trim()
+        $text = (((([string]$Value).Replace("`r", "") -split "`n") | ForEach-Object { $_.TrimEnd() }) -join "`n").Trim()
         if ($text.Contains("`n")) {
             $Lines.Add("- ${Key}:")
             $Lines.Add("")
@@ -142,14 +143,26 @@ $snapshot = [ordered]@{
     python_uv = [ordered]@{}
     git_vscode = [ordered]@{}
     node_npm = [ordered]@{}
+    rust = [ordered]@{}
     network_proxy = [ordered]@{}
     connectivity = [ordered]@{}
 }
 
-$os = Get-CimInstance Win32_OperatingSystem
-$snapshot.system.os_caption = $os.Caption
-$snapshot.system.os_version = $os.Version
-$snapshot.system.os_build = $os.BuildNumber
+try {
+    $os = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop
+    $snapshot.system.os_caption = $os.Caption
+    $snapshot.system.os_version = $os.Version
+    $snapshot.system.os_build = $os.BuildNumber
+} catch {
+    $windowsVersion = Get-ItemProperty -LiteralPath "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion" -ErrorAction SilentlyContinue
+    $snapshot.system.os_caption = $windowsVersion.ProductName
+    $snapshot.system.os_version = $windowsVersion.DisplayVersion
+    $snapshot.system.os_build = "$($windowsVersion.CurrentBuild).$($windowsVersion.UBR)"
+    if ([int]$windowsVersion.CurrentBuild -ge 22000) {
+        $snapshot.system.os_caption = $snapshot.system.os_caption -replace "Windows 10", "Windows 11"
+    }
+    $snapshot.system.os_discovery_note = "Win32_OperatingSystem was unavailable; used the read-only Windows CurrentVersion registry key."
+}
 $snapshot.system.machine_name = $env:COMPUTERNAME
 $snapshot.system.user_name = $env:USERNAME
 $snapshot.system.user_profile = $env:USERPROFILE
@@ -164,6 +177,10 @@ $snapshot.directories.python_projects = [ordered]@{
 $snapshot.directories.node_projects = [ordered]@{
     path = "D:\nodejs\projects"
     exists = Get-PathExists "D:\nodejs\projects"
+}
+$snapshot.directories.rust_projects = [ordered]@{
+    path = "D:\rust\projects"
+    exists = Get-PathExists "D:\rust\projects"
 }
 $snapshot.directories.docs = [ordered]@{
     path = $DocsDir
@@ -243,6 +260,33 @@ $snapshot.node_npm.npm_proxy = Run-Cmd 'npm config get proxy'
 $snapshot.node_npm.npm_https_proxy = Run-Cmd 'npm config get https-proxy'
 $snapshot.node_npm.npm_userconfig = Run-Cmd 'npm config get userconfig'
 
+$snapshot.rust.rustc = Get-ToolSnapshot "rustc" "rustc --version" @(
+    "D:\rust\cargo\bin\rustc.exe",
+    "$env:USERPROFILE\.cargo\bin\rustc.exe"
+)
+$snapshot.rust.cargo = Get-ToolSnapshot "cargo" "cargo --version" @(
+    "D:\rust\cargo\bin\cargo.exe",
+    "$env:USERPROFILE\.cargo\bin\cargo.exe"
+)
+$snapshot.rust.rustup = Get-ToolSnapshot "rustup" "rustup --version 2>`$null" @(
+    "D:\rust\cargo\bin\rustup.exe",
+    "$env:USERPROFILE\.cargo\bin\rustup.exe"
+)
+$snapshot.rust.rustup_show = Run-Cmd 'rustup show'
+$snapshot.rust.installed_components = Run-Cmd 'rustup component list --installed'
+$snapshot.rust.installed_targets = Run-Cmd 'rustup target list --installed'
+$snapshot.rust.env = [ordered]@{
+    CARGO_HOME_process = $env:CARGO_HOME
+    RUSTUP_HOME_process = $env:RUSTUP_HOME
+    CARGO_HOME_user = [Environment]::GetEnvironmentVariable("CARGO_HOME", "User")
+    RUSTUP_HOME_user = [Environment]::GetEnvironmentVariable("RUSTUP_HOME", "User")
+    CARGO_HOME_machine = [Environment]::GetEnvironmentVariable("CARGO_HOME", "Machine")
+    RUSTUP_HOME_machine = [Environment]::GetEnvironmentVariable("RUSTUP_HOME", "Machine")
+}
+$snapshot.rust.msvc_installation_path = Run-Cmd '& ''C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'' -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath'
+$snapshot.rust.msvc_installation_version = Run-Cmd '& ''C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'' -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationVersion'
+$snapshot.rust.windows_sdk_versions = Run-Cmd 'Get-ChildItem -LiteralPath ''C:\Program Files (x86)\Windows Kits\10\Lib'' -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name | Sort-Object'
+
 $snapshot.network_proxy.common_paths = [ordered]@{
     v2rayn_exe_exists = [ordered]@{
         path = "E:\App\clash\v2rayN-windows-64\v2rayN.exe"
@@ -281,6 +325,7 @@ if ($SkipConnectivity) {
     $snapshot.connectivity.npm_react_version = Run-Cmd 'npm view react version'
     $snapshot.connectivity.uv_python_list_head = Run-Cmd 'uv python list | Select-Object -First 10'
     $snapshot.connectivity.pip_pandas_versions = Run-Cmd 'python -m pip index versions pandas | Select-Object -First 10'
+    $snapshot.connectivity.cargo_crates_io = Run-Cmd 'cargo search serde --limit 1'
 }
 
 $jsonPath = Join-Path $BootstrapDir "windows_new_device_env_bootstrap_snapshot.json"
@@ -331,19 +376,25 @@ foreach ($k in @($snapshot.node_npm.Keys)) {
     Add-Section -Lines $report -Title $k -Value ($snapshot.node_npm[$k] | ConvertTo-Json -Depth 8)
 }
 
-$report.Add("## 6. Network / Proxy")
+$report.Add("## 6. Rust / Cargo / MSVC")
+$report.Add("")
+foreach ($k in @($snapshot.rust.Keys)) {
+    Add-Section -Lines $report -Title $k -Value ($snapshot.rust[$k] | ConvertTo-Json -Depth 8)
+}
+
+$report.Add("## 7. Network / Proxy")
 $report.Add("")
 foreach ($k in @($snapshot.network_proxy.Keys)) {
     Add-Section -Lines $report -Title $k -Value ($snapshot.network_proxy[$k] | ConvertTo-Json -Depth 8)
 }
 
-$report.Add("## 7. Connectivity")
+$report.Add("## 8. Connectivity")
 $report.Add("")
 foreach ($k in @($snapshot.connectivity.Keys)) {
     Add-Section -Lines $report -Title $k -Value $snapshot.connectivity[$k]
 }
 
-$report.Add("## 8. Review Guidance")
+$report.Add("## 9. Review Guidance")
 $report.Add("")
 $report.Add("- Generated docs are drafts. Review them before copying to `docs`.")
 $report.Add("- Keep stable paths, versions, package manager directories, and project conventions.")
@@ -437,6 +488,39 @@ $nodeDoc = New-Doc "Windows 11 Node.js / npm Environment Memory" "Node.js, npm, 
     $lines.Add("- Do not write npm global proxy settings by default.")
 }
 
+$rustDoc = New-Doc "Windows 11 Rust Environment Memory" "Rust, Cargo, rustup, MSVC, Windows SDK, and Rust project conventions" {
+    param($lines)
+    $lines.Add("## Summary")
+    $lines.Add("")
+    Add-KeyValue $lines "rustc version" $snapshot.rust.rustc.version
+    Add-KeyValue $lines "rustc paths" $snapshot.rust.rustc.where
+    Add-KeyValue $lines "Cargo version" $snapshot.rust.cargo.version
+    Add-KeyValue $lines "Cargo paths" $snapshot.rust.cargo.where
+    Add-KeyValue $lines "rustup version" $snapshot.rust.rustup.version
+    Add-KeyValue $lines "rustup paths" $snapshot.rust.rustup.where
+    Add-KeyValue $lines "rustup show" $snapshot.rust.rustup_show
+    Add-KeyValue $lines "Installed components" $snapshot.rust.installed_components
+    Add-KeyValue $lines "Installed targets" $snapshot.rust.installed_targets
+    Add-KeyValue $lines "MSVC installation path" $snapshot.rust.msvc_installation_path
+    Add-KeyValue $lines "MSVC installation version" $snapshot.rust.msvc_installation_version
+    Add-KeyValue $lines "Windows SDK versions" $snapshot.rust.windows_sdk_versions
+    $lines.Add("")
+    $lines.Add("## Project Convention")
+    $lines.Add("")
+    Add-KeyValue $lines "Rust projects directory" $snapshot.directories.rust_projects.path
+    Add-KeyValue $lines "Rust projects directory exists" $snapshot.directories.rust_projects.exists
+    $lines.Add("")
+    $lines.Add("## Environment Variables")
+    $lines.Add("")
+    foreach ($k in @($snapshot.rust.env.Keys)) { Add-KeyValue $lines $k $snapshot.rust.env[$k] }
+    $lines.Add("")
+    $lines.Add("## Rules")
+    $lines.Add("")
+    $lines.Add("- Prefer rustup-managed stable MSVC toolchains on Windows.")
+    $lines.Add("- Keep Rust projects under the detected project convention directory.")
+    $lines.Add("- Do not modify persistent environment variables or Cargo registry settings during discovery.")
+}
+
 $networkProxyDoc = New-Doc "Windows 11 Network / Proxy Environment Memory" "v2rayN, local proxy state, proxy variables, and connectivity checks" {
     param($lines)
     $lines.Add("## Summary")
@@ -469,6 +553,7 @@ $docMap = [ordered]@{
     "windows11_python_uv_environment_memory_clean.md" = $pythonDoc
     "windows11_git_vscode_environment_memory_clean.md" = $gitDoc
     "windows11_nodejs_npm_environment_memory_clean.md" = $nodeDoc
+    "windows11_rust_environment_memory_clean.md" = $rustDoc
     "windows11_network_proxy_environment.md" = $networkProxyDoc
 }
 

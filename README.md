@@ -7,6 +7,7 @@
   <a href="https://learn.microsoft.com/powershell/"><img src="https://img.shields.io/badge/Shell-PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white" alt="PowerShell"></a>
   <a href="https://docs.astral.sh/uv/"><img src="https://img.shields.io/badge/Python-3.12%20%7C%20uv-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python & uv"></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-v24.16%20%7C%20npm%2011-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js & npm"></a>
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-1.97%20%7C%20Cargo-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust & Cargo"></a>
   <a href="https://git-scm.com/"><img src="https://img.shields.io/badge/Git-2.54.0-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"></a>
 </p>
 
@@ -14,7 +15,7 @@
 
 ## 📌 项目定位 (What & Why)
 
-**Windows 11 本地开发环境记忆与自动化审计库** 是一个专门针对 Windows 11 本地多语言开发环境（Python/uv、Git/VS Code、Node.js/npm、v2rayN 网络代理）打造的**持久化记忆与无损核查体系**。
+**Windows 11 本地开发环境记忆与自动化审计库** 是一个专门针对 Windows 11 本地多语言开发环境（Python/uv、Git/VS Code、Node.js/npm、Rust/Cargo/MSVC、v2rayN 网络代理）打造的**持久化记忆与无损核查体系**。
 
 ### 为什么需要本项目？
 * 🤖 **AI 上下文对齐**：大模型在跨会话协作时，容易默认给出全局 `pip install`、改动 C 盘路径、写入全局 Git/npm 代理等错误建议。本项目为 AI 助手提供 authoritative（权威）且实时的环境规范。
@@ -44,8 +45,9 @@
 | 🐍 [python_uv_memory.md](file:///D:/local-dev-env-docs/docs/windows11_python_uv_environment_memory_clean.md) | Python 3.12, uv, pip, .venv | 严禁全局 `pip install`；优先 `uv` 依赖管理；各项目独立局部 `.venv` |
 | 🐙 [git_vscode_memory.md](file:///D:/local-dev-env-docs/docs/windows11_git_vscode_environment_memory_clean.md) | Git 2.54, VS Code, GCM | D 盘 Git 命令；默认 `main` 分支；GCM 凭据托管；VS Code 作为默认编辑器 |
 | 🟢 [node_npm_memory.md](file:///D:/local-dev-env-docs/docs/windows11_nodejs_npm_environment_memory_clean.md) | Node.js 24, npm 11, npx | 全局包 `D:\nodejs\npm-global`；缓存 `D:\nodejs\npm-cache`；官方源优先 |
+| 🦀 [rust_memory.md](file:///D:/local-dev-env-docs/docs/windows11_rust_environment_memory_clean.md) | Rust, Cargo, rustup, MSVC, Windows SDK | D 盘工具链与项目；默认 MSVC 目标；不自动修改持久环境变量或 Cargo 镜像 |
 | 🌐 [network_proxy.md](file:///D:/local-dev-env-docs/docs/windows11_network_proxy_environment.md) | v2rayN, Xray, TUN 模式, 端口 | 优先依靠 **TUN 模式**接管流量，一般不同时开启系统代理，严禁写入工具级全局代理 |
-| 📝 [global_rules_prompt.md](file:///D:/local-dev-env-docs/docs/windows11_global_dev_environment_rules_prompt.md) | 全局自定义指令 / System Prompt | 整合 Python/uv、Git/VS Code、Node/npm 及 v2rayN 规范的标准 Agent 全局 Prompt，自动同步维护 |
+| 📝 [global_rules_prompt.md](file:///D:/local-dev-env-docs/docs/windows11_global_dev_environment_rules_prompt.md) | 全局自定义指令 / System Prompt | 整合 Python/uv、Git/VS Code、Node/npm、Rust/Cargo/MSVC 及 v2rayN 规范的标准 Agent 全局 Prompt，自动同步维护 |
 
 ---
 
@@ -92,6 +94,7 @@ D:\local-dev-env-docs
 │  ├─ windows11_python_uv_environment_memory_clean.md  # Python & uv 规范
 │  ├─ windows11_git_vscode_environment_memory_clean.md# Git & VS Code 规范
 │  ├─ windows11_nodejs_npm_environment_memory_clean.md# Node.js & npm 规范
+│  ├─ windows11_rust_environment_memory_clean.md      # Rust、Cargo、rustup 与 MSVC 规范
 │  ├─ windows11_network_proxy_environment.md          # 网络代理 & TUN 模式规范
 │  └─ knowledge/                                       # 扩展知识库指南
 │     └─ v2rayN_浏览器强制代理配置指南.md                # 浏览器独立代理防 AI 检测指南
@@ -116,7 +119,7 @@ D:\local-dev-env-docs
 
 在进行任何审计或交互时，必须严格恪守以下红线：
 
-- [x] **严禁重装软件**：未经用户显式要求，绝不建议重装 Python, uv, Git, Node.js, VS Code 或 v2rayN。
+- [x] **严禁重装软件**：未经用户显式要求，绝不建议重装 Python、uv、Git、Node.js、VS Code、Rust、Visual Studio Build Tools 或 v2rayN。
 - [x] **严禁自动写系统变量**：绝不自动修改系统 `PATH`、环境变量、npm prefix、uv 目录。
-- [x] **严禁写死全局代理**：绝不给 Git、npm、pip 或 uv 写入全局代理参数（优先使用临时 PowerShell 环境变量）。
+- [x] **严禁写死全局代理**：绝不给 Git、npm、pip、uv 或 Cargo 写入全局代理或镜像参数（优先使用临时 PowerShell 环境变量）。
 - [x] **禁止敏感/动态污染**：绝不将公网 IP、节点出口名称、实时流量或临时连接数写入长期记忆文档。

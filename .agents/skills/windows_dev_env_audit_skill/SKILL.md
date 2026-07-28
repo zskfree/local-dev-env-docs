@@ -1,6 +1,6 @@
 ---
 name: windows-dev-env-audit
-description: 用于审计已被记录的 Windows 11 本地开发环境，自动核查真实 Python/uv、Git/VS Code、Node/npm 及网络代理配置与记忆文档的一致性，在不修改系统设置的前提下补丁同步 Markdown 文档。
+description: 用于审计已被记录的 Windows 11 本地开发环境，自动核查真实 Python/uv、Git/VS Code、Node/npm、Rust/Cargo/MSVC 及网络代理配置与记忆文档的一致性，在不修改系统设置的前提下补丁同步 Markdown 文档。
 ---
 
 # Windows 11 开发环境无损审计技能 (Windows Dev Env Audit Skill)
@@ -38,6 +38,7 @@ D:\local-dev-env-docs\.agents\skills\windows_dev_env_audit_skill
 docs\windows11_python_uv_environment_memory_clean.md
 docs\windows11_git_vscode_environment_memory_clean.md
 docs\windows11_nodejs_npm_environment_memory_clean.md
+docs\windows11_rust_environment_memory_clean.md
 docs\windows11_network_proxy_environment.md
 docs\windows11_global_dev_environment_rules_prompt.md
 ```
@@ -48,7 +49,7 @@ docs\windows11_global_dev_environment_rules_prompt.md
 - 检查/核查本机开发环境配置
 - 检查环境文档是否与真实系统一致
 - 更新开发环境记忆文档
-- 检查 Python / uv / Git / VS Code / Node / 网络代理 版本与配置
+- 检查 Python / uv / Git / VS Code / Node / Rust / Cargo / rustup / MSVC / 网络代理版本与配置
 - 环境升级后自动同步记忆文档
 
 ## 核心法则
@@ -109,6 +110,7 @@ reports\windows_dev_env_audit_snapshot.json
 - PATH 或环境变量改变
 - uv 管理目录改变
 - npm prefix / cache 路径改变
+- Rust 工具链、目标平台、组件或 MSVC / Windows SDK 改变
 - Git 全局配置（用户名/邮箱/默认分支/凭据助手）改变
 - 代理端口或排障策略改变
 - 项目建议存放目录改变
@@ -163,6 +165,10 @@ reports\windows_dev_env_audit_snapshot.json
 - **Node.js / npm** [仅排障时按需读取](file:///d:/local-dev-env-docs/docs/windows11_nodejs_npm_environment_memory_clean.md)：
   - Node.js：`<node.exe绝对路径>`
   - npm 全局目录：`<npm prefix绝对路径>`，缓存 `<npm cache绝对路径>`。
+- **Rust / Cargo / MSVC** [仅排障时按需读取](file:///d:/local-dev-env-docs/docs/windows11_rust_environment_memory_clean.md)：
+  - Rust 工具链：`<rustc版本>`，默认目标 `<默认目标>`。
+  - Cargo：`<cargo.exe绝对路径>`；Rust 项目目录：`<Rust项目目录>`。
+  - MSVC Build Tools：`<MSVC安装路径>`。
 
 ## 2. 全局网络与代理排障 [仅排障时按需读取](file:///d:/local-dev-env-docs/docs/windows11_network_proxy_environment.md)
 - **默认代理**：使用 `<代理工具名>` (<内核名>)，主要依靠 **TUN 模式（虚拟网卡模式）** 接管系统及命令行流量（系统代理默认关闭），本地入站端口 `<端口号>`。
@@ -264,6 +270,41 @@ npm 全局包目录：D:\nodejs\npm-global
 npm 缓存目录：D:\nodejs\npm-cache
 ```
 
+### Rust / Cargo / MSVC
+审计指令：
+```powershell
+rustc --version
+where.exe rustc
+cargo --version
+where.exe cargo
+rustup --version
+where.exe rustup
+rustup show
+rustup component list --installed
+rustup target list --installed
+cargo fmt --version
+cargo clippy --version
+```
+检查环境变量与工具链：
+```powershell
+$env:CARGO_HOME
+$env:RUSTUP_HOME
+[Environment]::GetEnvironmentVariable("CARGO_HOME", "User")
+[Environment]::GetEnvironmentVariable("RUSTUP_HOME", "User")
+& "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" `
+  -products * `
+  -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
+  -property installationPath
+```
+预期规范：
+```text
+Cargo 目录：D:\rust\cargo
+rustup 目录：D:\rust\rustup
+Rust 项目：D:\rust\projects
+默认目标：x86_64-pc-windows-msvc
+MSVC Build Tools：D:\vs\BuildTools
+```
+
 ### 网络 / 代理
 审计检查：
 ```powershell
@@ -286,7 +327,7 @@ python -m pip index versions pandas
 ```text
 主要依靠 v2rayN TUN（虚拟网卡）模式。
 本地入站端口：10808。
-默认切勿给 Git、npm、pip 或 uv 写入全局代理。
+默认切勿给 Git、npm、pip、uv 或 Cargo 写入全局代理或镜像。
 排障优先使用当前 PowerShell 临时 HTTP_PROXY / HTTPS_PROXY 变量。
 ```
 
@@ -294,12 +335,12 @@ python -m pip index versions pandas
 
 审计过程中**绝对禁止**进行以下操作：
 ```text
-- 重装 Python, uv, Git, Node.js, VS Code 或 v2rayN
+- 重装 Python、uv、Git、Node.js、VS Code、Rust、Visual Studio Build Tools 或 v2rayN
 - 自动修改系统 PATH
 - 自动修改环境变量
 - 自动修改 npm prefix / cache
 - 自动修改 uv 管理目录
-- 自动给 Git/npm/pip/uv 写入全局代理
+- 自动给 Git/npm/pip/uv/Cargo 写入全局代理或镜像
 - 删除任何项目文件夹
 - 运行破坏性清理指令
 ```

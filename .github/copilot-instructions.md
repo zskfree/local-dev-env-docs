@@ -41,7 +41,10 @@ Do not read all environment documents by default. Read only the documents needed
 - Node.js, npm, npx, frontend projects, Vite, Vue, React, Next.js, npm global tools, npm cache:
   read `docs/windows11_nodejs_npm_environment_memory_clean.md`.
 
-- Network, proxy, v2rayN, GitHub access failure, npm/pip/uv download failure:
+- Rust, Cargo, rustup, rustfmt, Clippy, rust-analyzer, MSVC, Windows SDK, crates.io:
+  read `docs/windows11_rust_environment_memory_clean.md`.
+
+- Network, proxy, v2rayN, GitHub access failure, npm/pip/uv/Cargo download failure:
   read `docs/windows11_network_proxy_environment.md`.
 
 - Environment audit for an already documented machine, or documentation synchronization after a tool/path/version change:
@@ -57,6 +60,7 @@ Do not read all environment documents by default. Read only the documents needed
 - Development environment is mainly concentrated on drive D.
 - Python/uv projects should be under `D:\python\projects`.
 - Node.js/frontend projects should be under `D:\nodejs\projects`.
+- Rust projects should be under `D:\rust\projects`.
 - Python interpreter: `D:\python\python312\python.exe`.
 - uv executable: `D:\python\uv\bin\uv.exe`.
 - Each uv project should use a project-local `.venv`.
@@ -65,17 +69,19 @@ Do not read all environment documents by default. Read only the documents needed
 - Git default branch is `main`.
 - Git credentials use Git Credential Manager.
 - VS Code CLI `code` is available.
+- Rust/Cargo commands are under `D:\rust\cargo\bin`; the default Windows target is `x86_64-pc-windows-msvc`.
+- Visual Studio Build Tools is installed under `D:\vs\BuildTools`.
 - v2rayN uses TUN / virtual network adapter mode, usually on port `10808`.
-- Do not write global proxy settings for Git, npm, pip, or uv by default.
+- Do not write global proxy or mirror settings for Git, npm, pip, uv, or Cargo by default.
 
 ## Prohibited Default Actions
 
 Do not do the following unless the user explicitly asks:
 
-- Reinstall Python, uv, Git, Node.js, VS Code, or v2rayN.
+- Reinstall Python, uv, Git, Node.js, VS Code, Rust, Visual Studio Build Tools, or v2rayN.
 - Move the development environment back to drive C.
 - Modify PATH, environment variables, npm prefix, uv directories, or Git global configuration.
-- Write global Git/npm/pip/uv proxy settings.
+- Write global Git/npm/pip/uv/Cargo proxy or mirror settings.
 - Create projects under `C:\WINDOWS\system32`.
 - Read all environment documents indiscriminately.
 - Modify system configuration during an audit.
